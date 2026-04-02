@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDC 終極完整參考手冊</title>
+<style>
+/* System fonts — no external dependency */
+
+:root {
+ --bg: #07090f;
+ --bg2: #0b0f1a;
+ --bg3: #101520;
+ --bg4: #161d2e;
+ --ln: #1a2236;
+ --ln2: #232f48;
+ --A: #3de8b0;
+ --B: #9d8fff;
+ --C: #ffc26a;
+ --D: #ff5a6e;
+ --E: #58c8f0;
+ --F: #b0f060;
+ --G: #ff9acd;
+ --txt: #c4d4ec;
+ --dim: #7a8aaa;
+ --mu: #445068;
+ --mono: 'Courier New', 'Menlo', 'Consolas', 'monospace', monospace;
+ --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:15px;line-height:1.7}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--ln2);border-radius:3px}
+
+/* ── LAYOUT ── */
+.shell{display:flex}
+
+/* ── NAV ── */
+.nav{
+ width:248px;min-width:248px;background:var(--bg2);
+ border-right:1px solid var(--ln);position:sticky;top:0;
+ height:100vh;overflow-y:auto;padding:0 0 24px
+}
+.nav-top{padding:20px 18px 16px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+.nav-top .t{font-family:var(--mono);font-size:10px;color:var(--A);letter-spacing:.18em;text-transform:uppercase}
+.nav-top .s{font-size:11px;color:var(--mu);margin-top:3px}
+.ng{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);padding:12px 18px 3px}
+a.nl{display:flex;align-items:center;gap:6px;padding:5px 18px;font-size:12.5px;color:#6a7e9a;text-decoration:none;border-left:2px solid transparent;transition:.13s;line-height:1.4}
+a.nl:hover,a.nl.on{color:var(--A);border-left-color:var(--A);background:rgba(61,232,176,.04)}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.da{background:var(--A)}.db{background:var(--B)}.dc{background:var(--C)}
+.dd{background:var(--D)}.de{background:var(--E)}.df{background:var(--F)}
+
+/* ── MAIN ── */
+.main{flex:1;padding:52px 58px;max-width:1000px}
+
+/* HERO */
+.hero{margin-bottom:52px;padding-bottom:36px;border-bottom:1px solid var(--ln);position:relative;overflow:hidden}
+.hero::before{content:'SDC';position:absolute;right:-20px;top:-30px;font-family:var(--mono);font-size:160px;font-weight:700;color:rgba(61,232,176,.025);pointer-events:none;user-select:none}
+.eyebrow{font-family:var(--mono);font-size:10px;color:var(--A);letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:var(--sans);font-size:40px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:14px}
+.hero h1 em{color:var(--A);font-style:normal}
+.hero p{color:var(--dim);font-size:14.5px;max-width:580px;line-height:1.85}
+.htags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.htag{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:3px;border:1px solid;cursor:default}
+.ta{color:var(--A);border-color:rgba(61,232,176,.3);background:rgba(61,232,176,.06)}
+.tb{color:var(--B);border-color:rgba(157,143,255,.3);background:rgba(157,143,255,.06)}
+.tc{color:var(--C);border-color:rgba(255,194,106,.3);background:rgba(255,194,106,.06)}
+.td{color:var(--E);border-color:rgba(88,200,240,.3);background:rgba(88,200,240,.06)}
+
+/* CHAPTER DIVIDER */
+.ch{
+ display:flex;align-items:flex-start;gap:20px;
+ margin:56px 0 30px;padding:22px 26px;
+ background:linear-gradient(135deg,var(--bg4) 0%,var(--bg3) 60%,var(--bg2) 100%);
+ border:1px solid var(--ln);border-left:4px solid var(--A);
+ border-radius:0 12px 12px 0;scroll-margin-top:20px
+}
+.ch-num{font-family:var(--mono);font-size:11px;color:var(--A);background:rgba(61,232,176,.1);border:1px solid rgba(61,232,176,.25);padding:4px 11px;border-radius:4px;white-space:nowrap;margin-top:3px}
+.ch h2{font-family:var(--sans);font-size:22px;font-weight:800;color:#fff}
+.ch p{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.6}
+
+/* SECTION */
+.sec{margin-bottom:52px;scroll-margin-top:24px}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-bottom:22px;transition:border-color .2s}
+.card:hover{border-color:var(--ln2)}
+.card-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 22px;background:var(--bg3);border-bottom:1px solid var(--ln)}
+.cmd{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--A)}
+.cbadge{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;border:1px solid}
+.ba{color:var(--A);border-color:rgba(61,232,176,.35);background:rgba(61,232,176,.1)}
+.bb{color:var(--B);border-color:rgba(157,143,255,.35);background:rgba(157,143,255,.1)}
+.bc{color:var(--C);border-color:rgba(255,194,106,.35);background:rgba(255,194,106,.1)}
+.bd{color:var(--D);border-color:rgba(255,90,110,.35);background:rgba(255,90,110,.1)}
+.be{color:var(--E);border-color:rgba(88,200,240,.35);background:rgba(88,200,240,.1)}
+.bf{color:var(--F);border-color:rgba(176,240,96,.35);background:rgba(176,240,96,.1)}
+.importance{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--mu)}
+
+.cbody{padding:22px 24px}
+.desc{font-size:14px;line-height:1.85;color:var(--txt);margin-bottom:18px}
+
+/* IMPACT BOX — 影響機制 */
+.impact{
+ background:rgba(61,232,176,.05);border:1px solid rgba(61,232,176,.2);
+ border-radius:8px;padding:16px 20px;margin:14px 0;
+}
+.impact-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--A);margin-bottom:10px}
+.impact p{font-size:13.5px;color:#a0c0b8;line-height:1.8}
+.impact strong{color:var(--A)}
+.impact code{font-family:var(--mono);font-size:12px;background:rgba(61,232,176,.1);padding:1px 5px;border-radius:3px;color:var(--A)}
+
+/* PRINCIPLE BOX */
+.prin{background:rgba(157,143,255,.06);border:1px solid rgba(157,143,255,.2);border-radius:8px;padding:16px 20px;margin:14px 0}
+.prin-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--B);margin-bottom:10px}
+.prin p{font-size:13.5px;color:#b0a8e0;line-height:1.8}
+.prin strong{color:var(--B)}
+.prin code{font-family:var(--mono);font-size:12px;background:rgba(157,143,255,.1);padding:1px 5px;border-radius:3px;color:var(--B)}
+
+/* WARN / DANGER / TIP / PROJ */
+.note{display:flex;gap:12px;padding:13px 18px;border-radius:8px;font-size:13.5px;margin:12px 0;line-height:1.75;border:1px solid}
+.ni{font-size:16px;flex-shrink:0;margin-top:1px}
+.ntip {background:rgba(61,232,176,.05); border-color:rgba(61,232,176,.2); color:#90c8b0}
+.nwarn{background:rgba(255,194,106,.05);border-color:rgba(255,194,106,.2); color:#c8b080}
+.ndn {background:rgba(255,90,110,.05); border-color:rgba(255,90,110,.2); color:#c89098}
+.nproj{background:rgba(88,200,240,.05); border-color:rgba(88,200,240,.2); color:#88b8c8}
+.ntip strong{color:var(--A)} .nwarn strong{color:var(--C)} .ndn strong{color:var(--D)} .nproj strong{color:var(--E)}
+
+/* PARAMS TABLE */
+.pt{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin:16px 0 7px}
+table.par{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+table.par th{padding:8px 13px;background:var(--bg4);border:1px solid var(--ln);color:var(--mu);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;text-align:left}
+table.par td{padding:9px 13px;border:1px solid var(--ln);vertical-align:top;line-height:1.65}
+table.par tr:hover td{background:rgba(255,255,255,.015)}
+.pn{font-family:var(--mono);font-size:11.5px;color:var(--A);white-space:nowrap}
+.pd{color:#8090b0}
+.pm{color:var(--mu);font-style:italic;font-size:11px}
+
+/* STA EQUATION BOX */
+.eq{
+ background:#030508;border:1px solid var(--ln2);border-radius:8px;
+ padding:18px 22px;font-family:var(--mono);font-size:13px;
+ color:#b0c8e0;line-height:2;margin:14px 0;overflow-x:auto;white-space:pre
+}
+.eq .hl{color:var(--A);font-weight:700}
+.eq .hl2{color:var(--C);font-weight:700}
+.eq .hl3{color:var(--B);font-weight:700}
+.eq .hl4{color:var(--D);font-weight:700}
+.eq .cm{color:var(--mu)}
+
+/* TIMING DIAGRAM */
+.timing{
+ background:#030508;border:1px solid var(--ln2);border-radius:8px;
+ padding:16px 22px;font-family:var(--mono);font-size:12px;
+ color:var(--A);line-height:2;margin:12px 0;overflow-x:auto;white-space:pre
+}
+
+/* CODE BLOCK */
+.cl{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin:16px 0 6px}
+pre.code{
+ background:#030508;border:1px solid var(--ln2);border-radius:8px;
+ padding:18px 22px;font-family:var(--mono);font-size:12.5px;
+ line-height:1.8;overflow-x:auto;color:#b0c0dc;tab-size:4
+}
+.cm{color:#2e3d58}
+.kw{color:var(--B)}
+.fn{color:var(--A)}
+.st{color:var(--C)}
+.nm{color:#ff9060}
+.ob{color:var(--E)}
+.di{color:var(--D)}
+.gn{color:var(--F)}
+
+/* COMPARE TABLE */
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+table.cmp th{background:var(--bg4);border:1px solid var(--ln);padding:9px 14px;text-align:left;color:var(--mu);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+table.cmp td{border:1px solid var(--ln);padding:9px 14px;vertical-align:top;line-height:1.65}
+table.cmp tr:hover td{background:rgba(255,255,255,.015)}
+.mono{font-family:var(--mono);font-size:11.5px;color:var(--A)}
+.yes{color:var(--F);font-weight:700}.no{color:var(--D);font-weight:700}.maybe{color:var(--C);font-weight:700}
+
+/* FLOW */
+.flow{background:#030508;border:1px solid var(--ln2);border-radius:8px;padding:18px 22px;font-family:var(--mono);font-size:12.5px;color:#6a80a8;line-height:2.1;margin:12px 0;overflow-x:auto;white-space:pre}
+
+@media(max-width:800px){
+  .shell{display:block}
+  .nav{width:100%;min-width:0;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--ln2);max-height:52px;overflow:hidden;transition:max-height .3s ease}
+  .nav.open{max-height:100vh;overflow-y:auto}
+  .nav-top{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 16px}
+  .nav-toggle{font-size:18px;color:var(--A);background:none;border:none;cursor:pointer;padding:0;line-height:1;font-family:var(--mono)}
+  .main{padding:20px 14px;max-width:100%}
+  .hero h1{font-size:24px}
+  .hero{margin-bottom:28px}
+  .card-top{flex-wrap:wrap;gap:6px}
+  .cmd{font-size:13px}
+  .eq{font-size:11px;padding:12px 14px}
+  table.par{font-size:11.5px}
+  .search-wrap{padding:10px 12px 0}
+  .filter-wrap{padding:6px 12px}
+}
+
+/* ── SEARCH & FILTER ── */
+.search-wrap{padding:12px 14px 0;position:sticky;top:0;z-index:10;background:var(--bg2)}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--ln2);border-radius:8px;padding:7px 12px;transition:border-color .2s}
+.search-box:focus-within{border-color:var(--A)}
+.search-icon{color:var(--mu);font-size:13px;flex-shrink:0}
+.search-box input{background:none;border:none;outline:none;color:var(--txt);font-size:12.5px;width:100%;font-family:var(--mono)}
+.search-box input::placeholder{color:var(--mu)}
+.search-clear{background:none;border:none;color:var(--mu);cursor:pointer;font-size:14px;padding:0;line-height:1;display:none}
+.search-clear.visible{display:block}
+.search-clear:hover{color:var(--D)}
+
+.filter-wrap{padding:8px 14px 6px}
+.filter-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin-bottom:5px}
+.filter-btns{display:flex;flex-wrap:wrap;gap:4px}
+.fb{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid var(--ln2);background:transparent;color:var(--mu);cursor:pointer;transition:.15s;font-family:var(--mono)}
+.fb:hover{border-color:var(--A);color:var(--A)}
+.fb.active{background:rgba(61,232,176,.12);border-color:rgba(61,232,176,.4);color:var(--A)}
+.fb.f-clock.active{background:rgba(61,232,176,.12);border-color:rgba(61,232,176,.4);color:var(--A)}
+.fb.f-io.active{background:rgba(255,194,106,.12);border-color:rgba(255,194,106,.4);color:var(--C)}
+.fb.f-path.active{background:rgba(255,90,110,.12);border-color:rgba(255,90,110,.4);color:var(--D)}
+.fb.f-env.active{background:rgba(88,200,240,.12);border-color:rgba(88,200,240,.4);color:var(--E)}
+.fb.f-cell.active{background:rgba(176,240,96,.12);border-color:rgba(176,240,96,.4);color:var(--F)}
+.fb.f-ex.active{background:rgba(61,232,176,.12);border-color:rgba(61,232,176,.4);color:var(--A)}
+
+.search-empty{display:none;padding:24px 18px;text-align:center;color:var(--mu);font-size:12px}
+.search-empty.visible{display:block}
+
+/* highlight */
+mark.hl{background:rgba(61,232,176,.25);color:var(--A);border-radius:2px;padding:0 1px}
+
+.sec.hidden{display:none}
+.ch.hidden{display:none}
+
+</head>
+<body>
+<div class="shell">
+
+<nav class="nav">
+ <div class="nav-top" id="navTop">
+ <div><div class="t">SDC Master Reference</div>
+ <div class="s">終極完整版 · 全指令原理</div></div>
+ <button class="nav-toggle" id="navToggle">☰</button>
+ </div>
+
+ <div class="search-wrap">
+ <div class="search-box">
+ <span class="search-icon">⌕</span>
+ <input type="text" id="searchInput" placeholder="搜尋指令或關鍵字…" autocomplete="off" spellcheck="false">
+ <button class="search-clear" id="searchClear" title="清除">✕</button>
+ </div>
+ </div>
+
+ <div class="filter-wrap">
+ <div class="filter-label">類別篩選</div>
+ <div class="filter-btns">
+ <button class="fb f-all active" data-cat="all">全部</button>
+ <button class="fb f-clock" data-cat="clock">CLOCK</button>
+ <button class="fb f-io" data-cat="io">I/O</button>
+ <button class="fb f-path" data-cat="path">PATH</button>
+ <button class="fb f-env" data-cat="env">ENV</button>
+ <button class="fb f-cell" data-cat="cell">CELL</button>
+ <button class="fb f-ex" data-cat="example">EX</button>
+ </div>
+ </div>
+ <div class="search-empty" id="searchEmpty">找不到符合的指令</div>
+
+ <div class="ng">CHAPTER 0</div>
+ <a class="nl" href="#intro"><span class="dot da"></span>SDC 核心機制</a>
+ <a class="nl" href="#sta-math"><span class="dot da"></span>STA 數學基礎</a>
+
+ <div class="ng">CH.1 時鐘定義</div>
+ <a class="nl" href="#create_clock"><span class="dot da"></span>create_clock</a>
+ <a class="nl" href="#create_generated_clock"><span class="dot da"></span>create_generated_clock</a>
+ <a class="nl" href="#set_clock_uncertainty"><span class="dot da"></span>set_clock_uncertainty</a>
+ <a class="nl" href="#set_clock_latency"><span class="dot da"></span>set_clock_latency</a>
+ <a class="nl" href="#set_clock_transition"><span class="dot da"></span>set_clock_transition</a>
+ <a class="nl" href="#set_propagated_clock"><span class="dot da"></span>set_propagated_clock</a>
+
+ <div class="ng">CH.2 Ideal Network</div>
+ <a class="nl" href="#set_ideal_network"><span class="dot db"></span>set_ideal_network</a>
+ <a class="nl" href="#set_ideal_transition"><span class="dot db"></span>set_ideal_transition</a>
+
+ <div class="ng">CH.3 Clock Gating</div>
+ <a class="nl" href="#set_clock_gating_check"><span class="dot dc"></span>set_clock_gating_check</a>
+ <a class="nl" href="#set_min_pulse_width"><span class="dot dc"></span>set_min_pulse_width</a>
+
+ <div class="ng">CH.4 Clock Groups</div>
+ <a class="nl" href="#cg_overview"><span class="dot db"></span>概念總覽</a>
+ <a class="nl" href="#cg_asynchronous"><span class="dot db"></span>— asynchronous</a>
+ <a class="nl" href="#cg_exclusive"><span class="dot db"></span>— exclusive</a>
+ <a class="nl" href="#cg_physically"><span class="dot db"></span>— physically_exclusive</a>
+ <a class="nl" href="#cg_logically"><span class="dot db"></span>— logically_exclusive</a>
+ <a class="nl" href="#cg_table"><span class="dot db"></span>四種比較表</a>
+
+ <div class="ng">CH.5 IO 約束</div>
+ <a class="nl" href="#set_input_delay"><span class="dot dc"></span>set_input_delay</a>
+ <a class="nl" href="#set_output_delay"><span class="dot dc"></span>set_output_delay</a>
+ <a class="nl" href="#set_driving_cell"><span class="dot dc"></span>set_driving_cell</a>
+ <a class="nl" href="#set_load"><span class="dot dc"></span>set_load</a>
+
+ <div class="ng">CH.6 路徑例外</div>
+ <a class="nl" href="#set_false_path"><span class="dot dd"></span>set_false_path</a>
+ <a class="nl" href="#set_multicycle_path"><span class="dot dd"></span>set_multicycle_path</a>
+ <a class="nl" href="#set_max_delay"><span class="dot dd"></span>set_max_delay</a>
+ <a class="nl" href="#set_min_delay"><span class="dot dd"></span>set_min_delay</a>
+
+ <div class="ng">CH.7 環境設定</div>
+ <a class="nl" href="#set_operating_conditions"><span class="dot de"></span>set_operating_conditions</a>
+ <a class="nl" href="#set_wire_load_model"><span class="dot de"></span>set_wire_load_model</a>
+ <a class="nl" href="#set_max_fanout"><span class="dot de"></span>set_max_fanout</a>
+ <a class="nl" href="#set_max_transition"><span class="dot de"></span>set_max_transition</a>
+ <a class="nl" href="#set_max_capacitance"><span class="dot de"></span>set_max_capacitance</a>
+
+ <div class="ng">CH.8 Case Analysis</div>
+ <a class="nl" href="#set_case_analysis"><span class="dot dc"></span>set_case_analysis</a>
+
+ <div class="ng">CH.9 Cell 控制</div>
+ <a class="nl" href="#set_max_area"><span class="dot df"></span>set_max_area</a>
+ <a class="nl" href="#set_dont_use"><span class="dot df"></span>set_dont_use</a>
+ <a class="nl" href="#set_dont_touch"><span class="dot df"></span>set_dont_touch</a>
+ <a class="nl" href="#set_size_only"><span class="dot df"></span>set_size_only</a>
+
+ <div class="ng">CH.10 實戰範例</div>
+ <a class="nl" href="#ex_single"><span class="dot da"></span>單時鐘完整 SDC</a>
+ <a class="nl" href="#ex_cdc"><span class="dot da"></span>CDC 多時鐘 SDC</a>
+ <a class="nl" href="#ex_auto"><span class="dot da"></span>車用 MCMM SDC</a>
+ <a class="nl" href="#ex_dft"><span class="dot da"></span>DFT Scan SDC</a>
+ <a class="nl" href="#pre_post"><span class="dot da"></span>Pre vs Post-APR 差異</a>
+ <a class="nl" href="#ex_dft"><span class="dot da"></span>DFT Scan SDC</a>
+
+ <div class="ng">CH.11 補充指令</div>
+ <a class="nl" href="#set_disable_timing"><span class="dot dd"></span>set_disable_timing</a>
+ <a class="nl" href="#group_path"><span class="dot de"></span>group_path</a>
+ <a class="nl" href="#set_input_transition"><span class="dot dc"></span>set_input_transition</a>
+
+ <div class="ng">REF 全指令速查</div>
+ <a class="nl" href="#ref_table"><span class="dot da"></span>全指令一覽表</a>
+</nav>
+
+<main class="main">
+
+<div class="hero">
+ <div class="eyebrow">Digital IC Design · Synopsys Design Constraints</div>
+ <h1>SDC <em>終極完整</em><br>參考手冊</h1>
+ <p>每一條指令的完整原理、對 STA 計算的影響機制、
+ 參數全解、真實範例，以及指令下了之後工具到底做了什麼——
+ 從 create_clock 到 set_dont_touch，一份搞定全部。</p>
+ <div class="htags">
+ <span class="htag ta">create_clock</span><span class="htag tb">clock_groups ×4</span>
+ <span class="htag tc">set_false_path</span><span class="htag td">set_multicycle_path</span>
+ <span class="htag ta">set_clock_gating_check</span><span class="htag tb">set_ideal_network</span>
+ <span class="htag tc">set_case_analysis</span><span class="htag td">set_size_only</span>
+ <span class="htag ta">Pre/Post-APR SDC</span><span class="htag tb">MCMM 完整範例</span>
+ </div>
+</div>
+
+<div class="ch" id="intro" data-cat="clock">
+ <span class="ch-num">CH 00</span>
+ <div><h2>SDC 核心機制與 STA 數學基礎</h2>
+ <p>先搞懂這裡，後面每條指令都能理解「為什麼要這樣寫」</p></div>
+</div>
+
+<div class="sec" id="sta-math" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">STA 核心方程式</span><span class="cbadge ba">FOUNDATION</span></div>
+ <div class="cbody">
+ <div class="desc">所有 SDC 指令，最終都是為了讓工具正確算出這兩條方程式。理解這兩條，SDC 才有靈魂。</div>
+
+ <div class="prin">
+ <div class="prin-title">▸ Setup Time 分析（決定電路最高頻率）</div>
+ <p>
+ 工具對每條 Reg-to-Reg 路徑計算：<br><br>
+ <strong>Data Arrival Time（DAT）</strong> = Launch Clock Arrival + Clock-to-Q delay + 組合邏輯延遲<br>
+ <strong>Data Required Time（DRT）</strong> = Capture Clock Arrival + Period − Setup Time of FF<br>
+ <strong>Setup Slack</strong> = DRT − DAT<br><br>
+ Slack ≥ 0 → 通過。Slack &lt; 0 → Setup Violation。<br><br>
+ <strong>SDC 指令對這條方程式的影響：</strong><br>
+ · <code>create_clock -period</code> → 決定 Period<br>
+ · <code>set_clock_uncertainty -setup</code> → 從 DRT 再扣掉 uncertainty（更嚴格）<br>
+ · <code>set_clock_latency</code> → 影響 Launch/Capture Clock Arrival<br>
+ · <code>set_input_delay -max</code> → 影響 DAT（訊號多晚才到 port）<br>
+ · <code>set_multicycle_path N</code> → 讓 DRT 往後推 N 個 cycle<br>
+ · <code>set_false_path</code> → 這條路徑不計算
+ </p>
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ Hold Time 分析（決定電路最短路徑）</div>
+ <p>
+ <strong>Min DAT</strong> = Launch Clock Arrival（最快）+ 最短 Clock-to-Q + 最短組合邏輯<br>
+ <strong>Hold Required Time</strong> = Capture Clock Arrival（最快）+ Hold Time of FF<br>
+ <strong>Hold Slack</strong> = Min DAT − Hold Required Time<br><br>
+ Slack ≥ 0 → 通過。Slack &lt; 0 → Hold Violation（晶片報廢，無法降頻救）。<br><br>
+ <strong>SDC 指令對這條方程式的影響：</strong><br>
+ · <code>set_clock_uncertainty -hold</code> → 讓 Hold Required Time 更嚴格<br>
+ · <code>set_input_delay -min</code> → 影響 Min DAT<br>
+ · <code>set_multicycle_path N -hold N-1</code> → 補償 Hold 分析的 capture edge<br>
+ · <code>set_operating_conditions -min FF corner</code> → 用最快的 cell speed 分析 Hold
+ </p>
+ </div>
+
+ <div class="eq"><span class="cm">─── Setup Slack 完整展開 ───────────────────────────────────────</span>
+
+<span class="hl">Setup Slack</span> = (<span class="hl2">T_capture_clk</span> + <span class="hl2">T_period</span> − <span class="hl2">T_setup_ff</span> − <span class="hl2">T_uncertainty_setup</span>)
+ − (<span class="hl3">T_launch_clk</span> + <span class="hl3">T_clk2q</span> + <span class="hl3">T_comb_logic</span>)
+
+<span class="cm">其中每個變數由哪條 SDC 指令控制：</span>
+T_period ← <span class="hl">create_clock -period</span>
+T_setup_ff ← Technology Library（固定值）
+T_uncertainty ← <span class="hl">set_clock_uncertainty -setup</span>
+T_launch_clk ← <span class="hl">set_clock_latency</span> / propagated clock tree
+T_capture_clk ← <span class="hl">set_clock_latency</span> / propagated clock tree
+T_clk2q ← Technology Library（固定值）
+T_comb_logic ← 由工具優化（這是合成的目標）
+
+<span class="cm">─── 什麼是 Negative Slack？───────────────────────────────────────</span>
+Slack = −0.3ns → 組合邏輯比 deadline 晚 0.3ns 才穩定 → <span class="hl4">VIOLATION</span>
+工具解法：縮短 T_comb（換更快 cell、插 Pipeline）或放鬆 T_period（降頻）</div>
+
+ <div class="note nwarn"><span class="ni">⚠️</span>
+ <span><strong>最重要的觀念：</strong>SDC 不是「設定電路怎麼工作」，而是「告訴工具你的電路要在什麼條件下工作」。
+ SDC 寫錯 → 工具在錯誤的目標下合成 → 矽片出來 timing fail。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch1" data-cat="clock">
+ <span class="ch-num">CH 01</span>
+ <div><h2>時鐘定義指令</h2>
+ <p>最基礎也最重要——沒有正確的時鐘定義，所有 STA 結果都是廢的</p></div>
+</div>
+
+<div class="sec" id="create_clock" data-cat="clock">
+ <div class="card">
+ <div class="card-top">
+ <span class="cmd">create_clock</span>
+ <span class="cbadge ba">CLOCK</span>
+ <span class="importance">★★★★★ 最核心指令</span>
+ </div>
+ <div class="cbody">
+ <div class="desc">
+ 在設計的某個 port 或 pin 上定義一個主時鐘（Primary Clock）。
+ 這是整個 STA 分析的起點——工具從這裡開始追蹤所有時鐘路徑。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：工具拿這個指令做什麼</div>
+ <p>
+ 工具讀到 <code>create_clock -period 10 [get_ports CLK]</code> 後，會：<br><br>
+ 1. 在 CLK port 上建立一個「時鐘波形模型」：t=0 上升沿，t=5 下降沿，t=10 再上升沿……<br>
+ 2. 從 CLK port 往下，追蹤所有連接到 FF 的 clock pin<br>
+ 3. 對每個 FF，記錄「Launch edge = 0, Capture edge = 10」（setup），
+ 「Launch edge = 0, Capture edge = 0」（hold）<br>
+ 4. 對所有 Reg-to-Reg 路徑，用這個 edge 計算 Required Time<br><br>
+ <strong>-waveform 的影響：</strong>
+ 改變 launch/capture edge 的時間點，影響 setup/hold window 的計算。
+ 非 50% duty cycle 的時鐘會讓 hold analysis 更嚴格（high time 較短，FF 的 hold window 更窄）。
+ </p>
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 下了這條指令，工具會改變什麼</div>
+ <p>
+ <strong>Setup 影響：</strong> Required Time = launch_edge + period − setup_time_ff<br>
+ <strong>Hold 影響：</strong> Required Time = launch_edge + hold_time_ff<br>
+ <strong>未定義的 port：</strong> 工具不做 STA，相當於 false path<br>
+ <strong>命名（-name）的用途：</strong> 後續 set_false_path -from [get_clocks clk_xxx] 必須靠 name 引用<br>
+ <strong>沒有 create_clock：</strong> 工具發出 warning「no clock」，該 port 的下游路徑全部不被分析，timing 可能看起來全過（假象！）
+ </p>
+ </div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>影響哪條方程式</th><th>備註</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-period &lt;ns&gt;</span></td><td class="pd">時鐘週期。決定 Setup 分析的 Required Time 間隔。</td><td class="pm">DRT = capture_clk + period − setup_ff</td><td class="pm">50MHz→20ns；100MHz→10ns；105MHz→9.52ns</td></tr>
+ <tr><td><span class="pn">-name &lt;name&gt;</span></td><td class="pd">為時鐘命名，後續所有指令用這個名稱引用。</td><td class="pm">間接影響所有引用此 clock 的指令</td><td class="pm">強烈建議命名，多時鐘必須</td></tr>
+ <tr><td><span class="pn">-waveform {rise fall}</span></td><td class="pd">指定上升沿和下降沿絕對時間點。預設 {0 period/2}。</td><td class="pm">改變 launch/capture edge 位置</td><td class="pm">非 50%：{0 3} 代表 period=10，30% duty</td></tr>
+ <tr><td><span class="pn">[get_ports X]</span></td><td class="pd">時鐘來源點（source point）。</td><td class="pm">定義時鐘樹的根</td><td class="pm">也可以是 get_pins（內部 pin）</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># 基本：100MHz</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10.0</span> <span class="kw">-name</span> <span class="st">CLK_100</span> [<span class="ob">get_ports</span> CLK]
+
+<span class="cm"># 105MHz（你的 HX8290H 車用設計）</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">9.524</span> <span class="kw">-name</span> <span class="st">CLK_PIXEL</span> [<span class="ob">get_ports</span> CLK_PIXEL]
+
+<span class="cm"># 非 50% duty cycle：period=10ns，high=3ns，low=7ns（30% duty）</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10.0</span> <span class="kw">-name</span> <span class="st">CLK_30PCT</span> \
+    <span class="kw">-waveform</span> {<span class="nm">0 3</span>} [<span class="ob">get_ports</span> CLK]
+
+<span class="cm"># 多時鐘系統（SPI 20MHz + SYS 70MHz + PIXEL 105MHz）</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">50.0</span>  <span class="kw">-name</span> <span class="st">CLK_SPI</span>   [<span class="ob">get_ports</span> SPI_CLK]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">14.29</span> <span class="kw">-name</span> <span class="st">CLK_SYS</span>   [<span class="ob">get_ports</span> SYS_CLK]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">9.524</span> <span class="kw">-name</span> <span class="st">CLK_PIXEL</span> [<span class="ob">get_ports</span> PIX_CLK]
+
+<span class="cm"># 虛擬時鐘（Virtual Clock）：用於 IO delay 的參考時鐘，</span>
+<span class="cm"># 沒有對應到實際的 port（對外接口沒有時鐘進來，但 IO 還是有時序關係）</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10.0</span> <span class="kw">-name</span> <span class="st">VIRT_CLK</span>
+<span class="cm"># 後續 set_input_delay -clock [get_clocks VIRT_CLK] 可以用這個</span></pre>
+
+ <div class="note nwarn"><span class="ni">⚠️</span>
+ <span><strong>最常犯的錯誤：</strong>漏掉某個時鐘 port 沒有 create_clock。工具會 warning，
+ 但不報錯——那個 port 下的所有路徑直接不做 STA，timing report 看起來全過，
+ 實際上是什麼都沒分析。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="create_generated_clock" data-cat="clock">
+ <div class="card">
+ <div class="card-top">
+ <span class="cmd">create_generated_clock</span>
+ <span class="cbadge ba">CLOCK</span>
+ <span class="importance">★★★★★ 內部時鐘必用</span>
+ </div>
+ <div class="cbody">
+ <div class="desc">
+ 在設計內部某個 pin 上定義「衍生時鐘」。當你的電路內有除頻器、Clock MUX、
+ 或任何會改變時鐘頻率/相位的邏輯，必須用這條讓工具追蹤時鐘傳播。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：為什麼一定要定義 Generated Clock</div>
+ <p>
+ 工具做 STA 時，需要知道「每個 FF 的 clock 是來自哪個時鐘源、週期是多少」。<br><br>
+ 如果你的 RTL 裡有 <code>assign clk_div2 = ~clk_div2</code>，
+ 工具分析到 clk_div2 net 時，它只看到一條普通的 combinational net，
+ 不知道這是一個 20ns 週期的時鐘——結果：<br>
+ · 後端 CTS 不會為 clk_div2 建立時鐘樹<br>
+ · STA 不分析 clk_div2 domain 的路徑<br>
+ · Post-APR timing 全部爛掉<br><br>
+ <strong>create_generated_clock 的作用：</strong>
+ 在那個 pin 上建立一個時鐘物件，工具從此處繼續往下追蹤時鐘傳播，
+ 並且知道它的週期/相位關係（來自哪個 master clock）。
+ </p>
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 下了這條指令，工具會改變什麼</div>
+ <p>
+ <strong>時鐘追蹤：</strong>工具從這個 pin 繼續往下追蹤所有 FF，建立完整時鐘樹<br>
+ <strong>週期計算：</strong>自動根據 -divide_by 或 -multiply_by 計算新週期<br>
+ <strong>跨域分析：</strong>工具知道 master clock 和 generated clock 的相位關係，
+ 可以正確計算跨域 setup/hold<br>
+ <strong>-add 旗標：</strong>允許同一個 pin 上有多個 generated clock（MUX 輸出），
+ 工具分別分析每個場景
+ </p>
+ </div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>備註</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-source &lt;pin&gt;</span></td><td class="pd">母時鐘的來源 pin。工具從這裡抓 master clock 的相位資訊。</td><td class="pm">必填。通常是 master clock port 或 divider FF 的 clk pin</td></tr>
+ <tr><td><span class="pn">-divide_by &lt;N&gt;</span></td><td class="pd">除 N 頻。新週期 = master 週期 × N。</td><td class="pm">除 2 → -divide_by 2</td></tr>
+ <tr><td><span class="pn">-multiply_by &lt;N&gt;</span></td><td class="pd">乘 N 頻（PLL 倍頻輸出）。</td><td class="pm">PLL 輸出用</td></tr>
+ <tr><td><span class="pn">-edges {1 3 5}</span></td><td class="pd">從 master clock 的第幾個 edge 取樣，做任意分頻（如除 3）。</td><td class="pm">除 3：-edges {1 4 7}</td></tr>
+ <tr><td><span class="pn">-edge_shift {0 0 X}</span></td><td class="pd">搭配 -edges，微調每個 edge 的相位偏移。</td><td class="pm">非 50% duty 的奇數分頻用</td></tr>
+ <tr><td><span class="pn">-invert</span></td><td class="pd">輸出時鐘相位倒置（180° 偏移）。</td><td class="pm">負緣觸發 FF 的時鐘</td></tr>
+ <tr><td><span class="pn">-add</span></td><td class="pd">在同一個 pin 上新增一個時鐘，不取代已有的。</td><td class="pm">Clock MUX 輸出必用</td></tr>
+ <tr><td><span class="pn">-name</span></td><td class="pd">命名，後續 set_clock_groups 等指令引用。</td><td class="pm">強烈建議</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># 除 2 頻（DFF Q pin 輸出）</span>
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_div2</span> \
+    <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK] \
+    <span class="kw">-divide_by</span> <span class="nm">2</span> \
+    [<span class="ob">get_pins</span> u_div2/q_reg/Q]
+
+<span class="cm"># 除 3 頻（非 50% duty，用 edges）</span>
+<span class="cm"># Master=10ns，除 3 後=30ns，高電位 20ns、低電位 10ns</span>
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_div3</span> \
+    <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK] \
+    <span class="kw">-edges</span> {<span class="nm">1 4 7</span>} \
+    <span class="kw">-edge_shift</span> {<span class="nm">0 0 0</span>} \
+    [<span class="ob">get_pins</span> u_div3/out_reg/Q]
+
+<span class="cm"># Clock MUX 輸出：SEL=0 選 CLK_A，SEL=1 選 CLK_B</span>
+<span class="cm"># 同一個 pin 上定義兩個互斥 generated clock，用 -add</span>
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_mux_a</span> \
+    <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK_A] <span class="kw">-divide_by</span> <span class="nm">1</span> <span class="kw">-add</span> \
+    [<span class="ob">get_pins</span> u_clkmux/Y]
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_mux_b</span> \
+    <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK_B] <span class="kw">-divide_by</span> <span class="nm">1</span> <span class="kw">-add</span> \
+    [<span class="ob">get_pins</span> u_clkmux/Y]
+<span class="cm"># 必須搭配 set_clock_groups -exclusive（後面說明）</span>
+
+<span class="cm"># PLL 倍頻輸出（input 25MHz，PLL × 4 → 100MHz）</span>
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_pll_out</span> \
+    <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK_REF] \
+    <span class="kw">-multiply_by</span> <span class="nm">4</span> \
+    [<span class="ob">get_pins</span> u_pll/CLK_OUT]
+
+<span class="cm"># 倒相時鐘（負緣觸發 FF 用）</span>
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_inv</span> \
+    <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK] \
+    <span class="kw">-divide_by</span> <span class="nm">1</span> <span class="kw">-invert</span> \
+    [<span class="ob">get_pins</span> u_inv_ff/clkn_reg/CK]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_clock_uncertainty" data-cat="clock">
+ <div class="card">
+ <div class="card-top">
+ <span class="cmd">set_clock_uncertainty</span>
+ <span class="cbadge ba">CLOCK</span>
+ <span class="importance">★★★★★ Setup/Hold Margin 核心</span>
+ </div>
+ <div class="cbody">
+ <div class="desc">
+ 設定時鐘的不確定性裕量，涵蓋 <strong>Jitter（晶振抖動）</strong>、
+ <strong>Clock Skew（時鐘偏斜）</strong>、和 <strong>其他不可預測的 margin</strong>。
+ 工具在計算 Slack 時，自動從 Required Time 扣除這個值。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：Uncertainty 到底代表什麼</div>
+ <p>
+ 真實晶片上，時鐘「邊沿」不是一條完美的垂直線，而是一個有寬度的窗口：<br><br>
+ <strong>Jitter（時域）：</strong> 每個 clock cycle 的實際週期不完全相等。晶振的 phase noise 造成
+ clock edge 在 ±Δt 範圍內抖動。對 setup 分析，最壞情況是 capture clock 提早到、launch clock 延後到。<br><br>
+ <strong>Clock Skew（空間）：</strong> 時鐘樹有 buffer，不同 FF 收到 clock 的時間不完全一樣。
+ Pre-CTS 時不知道真實 skew，需要預留。<br><br>
+ <strong>OCV（On-Chip Variation）裕量：</strong> 製程不均勻、電源 IR drop、溫度梯度，
+ 讓同一個 buffer 在不同位置有不同延遲。<br><br>
+ <strong>工具的實際計算：</strong><br>
+ Setup：DRT = capture_clk + period − setup_ff − <strong>uncertainty_setup</strong><br>
+ Hold：DRT = capture_clk + hold_ff + <strong>uncertainty_hold</strong><br><br>
+ Uncertainty 越大 → Slack 越小 → 工具優化壓力越大 → 但更接近真實情況。
+ </p>
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ Pre-CTS vs Post-CTS 的 Uncertainty 策略</div>
+ <p>
+ <strong>Pre-CTS（合成階段）：</strong> 時鐘樹未建立，Skew 未知。設大一點保留裕量。<br>
+ 典型值：setup = 0.3ns，hold = 0.15ns<br><br>
+ <strong>Post-CTS（APR 後 STA sign-off）：</strong> 已知真實 skew，只剩 Jitter + OCV。設小。<br>
+ 典型值：setup = 0.1ns，hold = 0.05ns<br><br>
+ <strong>車用（AEC-Q100 Grade 2，−40°C to 105°C）：</strong>
+ 溫度範圍大，晶振 Jitter 變化大，比消費性 IC 多留 0.05~0.1ns。
+ </p>
+ </div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>對 Slack 的影響</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-setup &lt;ns&gt;</span></td><td class="pd">Setup 分析的 uncertainty。從 Required Time 扣除。</td><td class="pm">Setup Slack = DRT − DAT → DRT 減少 → Slack 更小（更嚴格）</td></tr>
+ <tr><td><span class="pn">-hold &lt;ns&gt;</span></td><td class="pd">Hold 分析的 uncertainty。加到 Hold Required Time。</td><td class="pm">Hold Slack = Min_DAT − HRT → HRT 增加 → Slack 更小（更嚴格）</td></tr>
+ <tr><td><span class="pn">-from &lt;clock&gt;</span></td><td class="pd">指定 launch 側時鐘（跨域 uncertainty）。</td><td class="pm">只影響 from→to 這個 domain 的路徑</td></tr>
+ <tr><td><span class="pn">-to &lt;clock&gt;</span></td><td class="pd">指定 capture 側時鐘（跨域 uncertainty）。</td><td class="pm">跨域通常設更大值</td></tr>
+ <tr><td><span class="pn">[get_clocks X]</span></td><td class="pd">套用的時鐘。不加表示全域所有時鐘。</td><td class="pm">可以只對特定時鐘設定</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># Pre-CTS 合成：同域 uncertainty</span>
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.30</span> [<span class="ob">get_clocks</span> CLK_100]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.15</span> [<span class="ob">get_clocks</span> CLK_100]
+
+<span class="cm"># Post-CTS Sign-off：調小（已知真實 skew）</span>
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.10</span> [<span class="ob">get_clocks</span> CLK_100]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.05</span> [<span class="ob">get_clocks</span> CLK_100]
+
+<span class="cm"># 跨時鐘域（異步，uncertainty 更大）</span>
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.50</span> \
+    <span class="kw">-from</span> [<span class="ob">get_clocks</span> CLK_SPI] <span class="kw">-to</span> [<span class="ob">get_clocks</span> CLK_SYS]
+
+<span class="cm"># 車用 AEC-Q100 Grade 2：比消費性多留</span>
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.35</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.18</span> [<span class="ob">all_clocks</span>]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_clock_latency" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_latency</span><span class="cbadge ba">CLOCK</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 設定時鐘從定義點傳播到 FF 的延遲。分兩種：<strong>Source Latency</strong>（晶片外部，
+ 如 PCB trace 從板上時鐘源到晶片 PAD）和 <strong>Network Latency</strong>（晶片內部，PAD 到 FF）。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理</div>
+ <p>
+ STA 計算 clock arrival time 時：<br>
+ <code>T_clock_at_FF = T_source_latency + T_network_latency</code><br><br>
+ Pre-CTS 時，工具不知道時鐘樹的真實延遲（因為還沒 route），
+ 用 <code>set_clock_latency</code> 給一個預估值，讓工具在分析 IO timing 時有合理的 clock arrival time 參考。<br><br>
+ Post-CTS 後，時鐘樹已建立，改用 <code>set_propagated_clock</code>（後述），
+ 工具從 SPEF 讀真實 RC，這個指令就不需要了。<br><br>
+ <strong>對 Slack 的影響：</strong><br>
+ Launch side latency 增加 → DAT 增加 → Setup Slack 減少<br>
+ Capture side latency 增加 → DRT 增加 → Setup Slack 增加<br>
+ 工具會分別考慮 launch 和 capture，選最壞情況。
+ </p>
+ </div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-source</span></td><td class="pd">Source latency：時鐘在晶片外部的延遲（PCB trace delay）。</td></tr>
+ <tr><td><span class="pn">-max / -min</span></td><td class="pd">最大/最小 latency，對應 Setup/Hold worst-case 分析。</td></tr>
+ <tr><td><span class="pn">-rise / -fall</span></td><td class="pd">只對上升沿或下降沿套用（DDR 設計用）。</td></tr>
+ <tr><td><span class="pn">&lt;值&gt;</span></td><td class="pd">延遲值（ns）。不加 -source 就是 Network latency（晶片內部預估）。</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># Pre-CTS：預估晶片內部時鐘樹延遲 0.5ns（network latency）</span>
+<span class="fn">set_clock_latency</span> <span class="nm">0.5</span> [<span class="ob">get_clocks</span> CLK]
+
+<span class="cm"># Source latency：PCB 上時鐘源到晶片 PAD 的延遲</span>
+<span class="fn">set_clock_latency</span> <span class="kw">-source</span> <span class="nm">2.0</span> [<span class="ob">get_clocks</span> CLK]
+
+<span class="cm"># Post-CTS：不再需要，改用 set_propagated_clock</span>
+<span class="cm"># set_clock_latency 的設定會被 propagated clock 覆蓋</span>
+<span class="fn">set_propagated_clock</span> [<span class="ob">all_clocks</span>]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_clock_transition" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_transition</span><span class="cbadge ba">CLOCK</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 設定時鐘訊號的轉換時間（Slew Rate）——時鐘從 0→1 或 1→0 需要多少 ns。
+ Pre-CTS 時工具假設 Ideal Clock（slew = 0），需手動設合理值讓 FF 的 setup/hold 計算更準確。
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制</div>
+ <p>
+ FF 的 setup time 和 hold time 規格，在 library 中是 slew 的函數（查表）。
+ Clock slew 越差（越慢）→ FF 的 effective setup time 越大 → Setup slack 更小。<br><br>
+ <strong>工具查 library 的 timing arc：</strong>
+ <code>setup_time = f(data_slew, clock_slew)</code><br>
+ 如果 clock_slew = 0（ideal），查表得到最好的 setup time，分析偏樂觀。<br>
+ 設 set_clock_transition 後，工具用真實的 slew 查表，結果更悲觀但更正確。
+ </p>
+ </div>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># Pre-CTS：假設時鐘 slew = 0.1ns（buffer 輸出的典型值）</span>
+<span class="fn">set_clock_transition</span> <span class="nm">0.1</span> [<span class="ob">get_clocks</span> CLK]
+
+<span class="cm"># 對所有時鐘統一設定</span>
+<span class="fn">set_clock_transition</span> <span class="nm">0.15</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm"># 時鐘 slew 比資料訊號更嚴格：通常設 0.05~0.15ns</span>
+<span class="cm"># 數據訊號（set_max_transition）通常設 0.2~0.4ns</span></pre>
+
+ <div class="note ntip"><span class="ni">✅</span>
+ <span><strong>和 set_max_transition 的差別：</strong>
+ set_clock_transition 只對「時鐘路徑」的 slew 設定初始值（Pre-CTS 用）。
+ set_max_transition 是對「資料路徑（和時鐘路徑）」設定 DRC 上限，工具不能超過，
+ 否則自動插 buffer。兩個目的不同，都要設。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_propagated_clock" data-cat="clock">
+ <div class="card">
+ <div class="card-top">
+ <span class="cmd">set_propagated_clock</span>
+ <span class="cbadge ba">CLOCK</span>
+ <span class="importance">★★★★★ Post-CTS Sign-off 必用</span>
+ </div>
+ <div class="cbody">
+ <div class="desc">
+ 將時鐘從 <strong>Ideal 模式</strong>（工具假設零延遲）切換到 <strong>Propagated 模式</strong>
+ （工具用 SPEF 真實 RC 計算每個 FF 的 clock arrival time）。
+ Post-CTS 之後必須用這條才能做正確的 sign-off。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ Ideal vs Propagated 的本質差異</div>
+ <p>
+ <strong>Ideal Clock（Pre-CTS）：</strong><br>
+ 工具假設：所有 FF 同時收到時鐘（clock skew = 0）。<br>
+ Clock arrival = set_clock_latency 設定的固定值。<br>
+ 這是一個「近似」，合成時夠用，sign-off 時不夠精準。<br><br>
+ <strong>Propagated Clock（Post-CTS）：</strong><br>
+ 工具從時鐘樹 root 出發，沿著真實繞線的 RC（從 SPEF 讀入），<br>
+ 一個 buffer 一個 buffer 計算延遲，得到每個 FF 的真實 clock arrival time。<br>
+ 相鄰 FF 的 clock arrival time 差值 = 真實 clock skew。<br><br>
+ <strong>對 Slack 的影響：</strong><br>
+ Propagated mode 下，clock skew 可能是正也可能是負，<br>
+ 某些路徑 slack 比 ideal 好，某些比 ideal 差。<br>
+ 整體而言，sign-off 結果比 ideal 更真實、更嚴格。
+ </p>
+ </div>
+
+ <div class="flow">Pre-CTS SDC（合成） Post-CTS SDC（APR 後 sign-off）
+───────────────────── ──────────────────────────────
+create_clock -period 10 create_clock -period 10
+set_ideal_network -no_propagate CLK set_propagated_clock [all_clocks] ← 改這
+set_clock_latency 0.5 CLK read_parasitics top.spef ← 加這
+set_clock_uncertainty -setup 0.3 set_clock_uncertainty -setup 0.1 ← 調小
+set_clock_transition 0.1 (不需要 transition，SPEF 有真實值)
+compile_ultra report_timing -slack_lesser_than 0</div>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># Post-APR PrimeTime sign-off SDC</span>
+<span class="cm"># Step 1：讀入真實寄生參數</span>
+<span class="fn">read_parasitics</span> <span class="kw">-format</span> <span class="st">spef</span> top_postroute_maxrc.spef <span class="cm"># Setup corner</span>
+<span class="fn">read_parasitics</span> <span class="kw">-format</span> <span class="st">spef</span> top_postroute_minrc.spef <span class="cm"># Hold corner</span>
+
+<span class="cm"># Step 2：切換為 propagated（工具用 SPEF RC 計算 clock arrival）</span>
+<span class="fn">set_propagated_clock</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm"># Step 3：調小 uncertainty（已知真實 skew，只剩 jitter + OCV）</span>
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.10</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.05</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm"># Step 4：更新時序並 report</span>
+<span class="fn">update_timing</span> <span class="kw">-full</span>
+<span class="fn">report_timing</span> <span class="kw">-slack_lesser_than</span> <span class="nm">0</span>    <span class="cm"># 列出所有 violation</span>
+<span class="fn">report_timing</span> <span class="kw">-path_type</span> <span class="st">full_clock</span>  <span class="cm"># 看完整時鐘路徑</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch2" data-cat="clock">
+ <span class="ch-num">CH 02</span>
+ <div><h2>Ideal Network 指令</h2>
+ <p>告訴工具哪些 net 在 Pre-CTS 階段要當作「完美導線」——零延遲、零 Skew</p></div>
+</div>
+
+<div class="sec" id="set_ideal_network" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_ideal_network</span><span class="cbadge bb">IDEAL</span><span class="importance">Pre-CTS 合成必用</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 宣告某個 port/pin/net 在 STA 計算時是「理想導線」——工具不對這條 net 估算 RC delay，
+ 假設所有 fan-out 同時收到訊號。通常用於時鐘、Reset、Scan Enable 等 global control 訊號。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：不設 vs 設 ideal_network 的差異</div>
+ <p>
+ <strong>不設（預設行為）：</strong>工具用 Wire Load Model 估算 CLK port 到 FF 的 RC。
+ 這個估算值往往不準（因為時鐘樹是特別優化的，比普通資料線快很多），
+ 導致工具以為時鐘很慢，做出錯誤的 STA 結果，也可能在時鐘路徑上亂插 buffer。<br><br>
+ <strong>設了 ideal：</strong>工具假設這條 net 零 RC、零延遲，所有 fan-out 同時到達。
+ 合成時工具不在這條 net 上做任何優化（包括不插 buffer），
+ 專心優化資料路徑。<br><br>
+ <strong>-no_propagate 的意義：</strong>不只讓這個 port 本身是 ideal，
+ 還讓從這個 port 出發、往下流的整條時鐘樹都是 ideal。
+ 不加 -no_propagate，只有這個 port 本身是 ideal，往下的 buffer 輸出 net 還是有 RC 估算。
+ </p>
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制</div>
+ <p>
+ · 時鐘 port 設 ideal → 所有 FF 的 clock arrival time = 0（加上 set_clock_latency 的值）<br>
+ · 工具不在時鐘路徑插 buffer（等 CTS 工具來做）<br>
+ · STA 分析只看資料路徑的組合邏輯 delay，不被時鐘 RC 干擾<br>
+ · Post-CTS 後改用 set_propagated_clock，ideal 設定被覆蓋
+ </p>
+ </div>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># Pre-CTS：時鐘、Reset、Scan Enable 都設 ideal</span>
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> RST_N]
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> SCAN_EN]
+
+<span class="cm"># 多時鐘設計，每個時鐘 port 都要設</span>
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> {SPI_CLK SYS_CLK PIX_CLK}]
+
+<span class="cm"># 內部 generated clock 的輸出 net 也要設</span>
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_pins</span> u_div/out_reg/Q]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_ideal_transition" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_ideal_transition</span><span class="cbadge bb">IDEAL</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 為 ideal network 補充 slew 資訊。Ideal network RC = 0，但 FF 的 setup/hold 計算
+ 仍需要 clock slew。這條指令給 ideal network 一個「假設的 slew」讓 STA 更準確。
+ </div>
+ <div class="impact">
+ <div class="impact-title">▸ 和 set_clock_transition 的差異</div>
+ <p>
+ <code>set_clock_transition</code>：作用在「時鐘物件（clock object）」，設定時鐘波形模型的 slew<br>
+ <code>set_ideal_transition</code>：作用在「ideal network 的 port/pin/net」，設定 slew 物理值<br><br>
+ 兩者都影響 FF 的 setup/hold 查表，效果類似。實務上兩個都設，確保沒有遺漏。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_ideal_transition</span> <span class="nm">0.1</span>  [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_ideal_transition</span> <span class="nm">0.05</span> [<span class="ob">get_ports</span> {RST_N SCAN_EN}]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch3" data-cat="clock">
+ <span class="ch-num">CH 03</span>
+ <div><h2>Clock Gating 指令</h2>
+ <p>ICG Cell 的時序約束——低功耗設計最容易忽略的 SDC 部分</p></div>
+</div>
+
+<div class="sec" id="set_clock_gating_check" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_gating_check</span><span class="cbadge bc">CLOCK GATING</span><span class="importance">★★★★ 低功耗必備</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴 STA 工具：ICG（Integrated Clock Gating）Cell 的 Enable 輸入，
+ 必須在時鐘哪個 phase 的哪個時間點前後穩定。
+ 工具用這個資訊分析 Enable 訊號路徑的 setup/hold timing。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ ICG 內部結構與 CG Check 的必要性</div>
+ <p>
+ 標準 ICG Cell 結構 = <strong>Latch（Level-sensitive）+ AND Gate</strong><br><br>
+ 工作原理：<br>
+ · CLK = Low 期間：Latch 透明，Enable 訊號可以穿透更新 Latch 輸出<br>
+ · CLK = High 期間：Latch 鎖定，EN 的變化不影響 Latch 輸出，AND gate 輸出乾淨<br>
+ · 輸出 = CLK_IN AND Latch_Q → 無 Glitch（因為切換只發生在 CLK Low 期間）<br><br>
+ 這代表 EN 訊號必須：<br>
+ · 在 <strong>CLK 上升沿之前 setup_time</strong> 穩定（否則 Latch 取到的值不確定）<br>
+ · 在 <strong>CLK 上升沿之後 hold_time</strong> 保持穩定<br><br>
+ <code>set_clock_gating_check</code> 告訴工具這個 setup/hold 的數值，
+ 讓工具對 EN 路徑做正確的 STA（否則工具不知道 EN 的 timing 要求）。
+ </p>
+ </div>
+
+ <div class="timing">ICG 時序圖：
+
+CLK_IN: ______|‾‾‾‾‾‾‾‾|___|‾‾‾‾‾‾‾‾|____
+ ↑ ↑
+ Rising Rising
+
+EN: ______________|‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+ |←setup→|↑ CLK rise
+ EN 必須在 CLK 上升沿之前 setup_time 就穩定
+ |hold|
+ EN 在 CLK 上升沿後還要保持 hold_time
+
+LATCH_Q: ______________|‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾ (低態透明，高態鎖定)
+
+CLK_GATED: ______________|‾‾‾‾‾‾‾‾|___|‾‾‾‾| ← EN=1 時 CLK 通過，無 Glitch</div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 不設 set_clock_gating_check 的後果</div>
+ <p>
+ 工具對 EN 路徑沒有明確的 timing 目標 → 不優化 EN 路徑 →
+ EN 路徑可能違反 ICG 的 setup/hold → ICG 輸出偶發 Glitch →
+ Glitch 作為 spurious clock pulse 進入下游 FF → 資料錯誤。<br><br>
+ 更危險的是：工具不報告 violation（因為它不知道 EN 有 timing 要求），
+ 直到 GLS（Gate-Level Simulation）才發現，或更慘——tape-out 後才在測試中發現。
+ </p>
+ </div>
+
+ <div class="pt">▸ 參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>備註</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-setup &lt;ns&gt;</span></td><td class="pd">EN 相對 CLK 上升沿的 setup time（ns）。</td><td class="pm">從 tech library ICG cell spec 查，通常 0.15~0.3ns</td></tr>
+ <tr><td><span class="pn">-hold &lt;ns&gt;</span></td><td class="pd">EN 相對 CLK 上升沿的 hold time（ns）。</td><td class="pm">通常 0.05~0.15ns</td></tr>
+ <tr><td><span class="pn">-low</span></td><td class="pd">Latch 在 CLK Low phase 取樣（預設，標準 ICG）。</td><td class="pm">業界 99% 的 ICG 用這個</td></tr>
+ <tr><td><span class="pn">-high</span></td><td class="pd">Latch 在 CLK High phase 取樣（非典型 ICG）。</td><td class="pm">很少見</td></tr>
+ <tr><td><span class="pn">[object]</span></td><td class="pd">套用的 cell 或全域（不指定 = 全域套用）。</td><td class="pm">可精確指定特定 ICG cell</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># 全域設定（對設計中所有 ICG cell 套用）</span>
+<span class="fn">set_clock_gating_check</span> <span class="kw">-setup</span> <span class="nm">0.20</span> <span class="kw">-hold</span> <span class="nm">0.10</span>
+
+<span class="cm"># 針對特定 pipeline ICG 設更嚴格的值</span>
+<span class="fn">set_clock_gating_check</span> <span class="kw">-setup</span> <span class="nm">0.25</span> <span class="kw">-hold</span> <span class="nm">0.08</span> \
+    [<span class="ob">get_cells</span> u_pipe/ICG*]
+
+<span class="cm"># 如果你的設計有非標準 High-phase ICG</span>
+<span class="fn">set_clock_gating_check</span> <span class="kw">-high</span> <span class="kw">-setup</span> <span class="nm">0.20</span> <span class="kw">-hold</span> <span class="nm">0.10</span> \
+    [<span class="ob">get_cells</span> u_special_icg]</pre>
+
+ <div class="note nproj"><span class="ni">📌</span>
+ <span><strong>你的 HX8719A 對應：</strong>ICG Freeze Pipeline 設計中，EN 訊號來自「IP Busy feedback」路徑。
+ 這條 EN 路徑的組合邏輯長度直接決定能不能通過 CG Check。
+ 如果 set_clock_gating_check -setup 0.2ns，工具就會確保 IP_BUSY 邏輯 → ICG EN pin
+ 這條路徑的 delay &lt; (period − 0.2ns)，否則報 violation。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_min_pulse_width" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_min_pulse_width</span><span class="cbadge bc">CLOCK GATING</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 限制時鐘（或任何訊號）的最小脈衝寬度（High pulse 和 Low pulse 各自的最小寬度）。
+ 確保 Gated Clock 輸出的每個 pulse 夠寬，讓下游 FF 能正確取樣。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 原理：什麼情況會產生窄 Pulse？</div>
+ <p>
+ 當 ICG 的 Enable 訊號非常晚才到（接近 CLK 上升沿），Latch 鎖定前 EN 恰好翻轉，
+ ICG 輸出一個極窄的 Glitch Pulse。<br><br>
+ 這個 Glitch 多窄取決於 EN 到 ICG 的路徑延遲和 CLK 上升沿的時機。
+ 極端情況下 Glitch 可能只有 50~100ps 寬——比任何 FF 的 minimum pulse width 都窄，
+ FF 無法正確取樣，但也不確定會不會觸發（亞穩態邊界）。<br><br>
+ 在 FF Corner（最快製程、最高電壓、最低溫度）下，FF 速度最快，更可能被窄 Pulse 觸發。<br><br>
+ <code>set_min_pulse_width</code> 讓工具報告任何違反最小寬度的路徑，
+ 讓設計者提前修正 EN 路徑 timing。
+ </p>
+ </div>
+
+ <div class="pt">▸ 參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>備註</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-high &lt;ns&gt;</span></td><td class="pd">CLK High pulse 最小寬度。</td><td class="pm">FF 在 High 期間取樣，此期間不能太短</td></tr>
+ <tr><td><span class="pn">-low &lt;ns&gt;</span></td><td class="pd">CLK Low pulse 最小寬度。</td><td class="pm">ICG Latch 在 Low 期間透明取樣 EN</td></tr>
+ <tr><td><span class="pn">[object]</span></td><td class="pd">get_clocks 或 get_ports</td><td class="pm">建議用 all_clocks</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># 100MHz（period=10ns），要求 high/low 各至少 3ns（period 的 30%）</span>
+<span class="fn">set_min_pulse_width</span> <span class="kw">-high</span> <span class="nm">3.0</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_min_pulse_width</span> <span class="kw">-low</span>  <span class="nm">3.0</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm"># 對外部輸入 port 也設定（防止外部輸入有窄 Pulse 進入設計）</span>
+<span class="fn">set_min_pulse_width</span> <span class="kw">-high</span> <span class="nm">5.0</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_min_pulse_width</span> <span class="kw">-low</span>  <span class="nm">5.0</span> [<span class="ob">get_ports</span> CLK]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch4" data-cat="clock">
+ <span class="ch-num">CH 04</span>
+ <div><h2>set_clock_groups 四種模式全解</h2>
+ <p>多時鐘設計必備——四種模式分別對 STA 工具的行為有截然不同的影響</p></div>
+</div>
+
+<div class="sec" id="cg_overview" data-cat="clock">
+ <div class="prin">
+ <div class="prin-title">▸ 為什麼需要 set_clock_groups</div>
+ <p>
+ STA 工具預設：<strong>分析所有時鐘之間的所有可能路徑</strong>，包括現實中根本不可能的路徑。<br><br>
+ 問題一：<strong>Run time 爆炸。</strong> N 個時鐘 → N² 種 clock pair 組合，路徑數量乘以 N 倍。<br>
+ 問題二：<strong>大量假 violation。</strong> 兩個完全不相關的時鐘（如 SPI_CLK 和 PIXEL_CLK），
+ 工具嘗試找它們之間的路徑，算出荒謬的 −10ns slack，全是假的。<br><br>
+ <code>set_clock_groups</code> 讓你告訴工具：「這幾個時鐘之間有特定的關係，請按照我說的規則處理。」<br><br>
+ <strong>與 set_false_path 的比較：</strong><br>
+ · set_false_path -from clk_a -to clk_b：只設單方向，要兩條才雙向<br>
+ · set_clock_groups：自動雙向，寫法更簡潔，語義更清楚<br>
+ · set_clock_groups 的 -asynchronous 等同於對所有 group 兩兩之間都設 false_path
+ </p>
+ </div>
+</div>
+
+<div class="sec" id="cg_asynchronous" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_groups -asynchronous</span><span class="cbadge bb">CLOCK GROUPS</span><span class="importance">★★★★★ CDC 設計必用</span></div>
+ <div class="cbody">
+ <div class="desc">宣告這幾組時鐘之間完全沒有相位關係（來自不同獨立源頭）。
+ 工具跳過所有跨 group 的路徑分析（Setup 和 Hold 都跳過）。</div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制：工具做了什麼</div>
+ <p>
+ 工具對每對 (group_i, group_j) 之間的所有路徑，等同於設了 <code>set_false_path</code>：<br>
+ · 不計算跨 group 的 Setup slack<br>
+ · 不計算跨 group 的 Hold slack<br>
+ · 不對跨 group 的路徑做優化<br><br>
+ <strong>同一個 -group {} 內的時鐘之間仍然會被分析。</strong><br>
+ 例：<code>-group {CLK_A CLK_B} -group {CLK_C}</code><br>
+ → CLK_A↔CLK_B 之間：仍然分析（它們被放在同一 group，代表有相位關係）<br>
+ → CLK_A↔CLK_C、CLK_B↔CLK_C：不分析（跨 group）
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># 最基本：兩個完全不相關的時鐘</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-asynchronous</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SYS]
+
+<span class="cm"># 三個非同步時鐘（三兩之間都不分析）</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-asynchronous</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SYS] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_LVDS]
+
+<span class="cm"># 有同源時鐘的設計（CLK_A 和 CLK_DIV2 是相關的，放同一 group）</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-asynchronous</span> \
+    <span class="kw">-group</span> {<span class="st">CLK_A CLK_DIV2</span>} \   <span class="cm"># A 和 DIV2 有相位關係，同 group → 分析彼此</span>
+    <span class="kw">-group</span> {<span class="st">CLK_B</span>}              <span class="cm"># B 和 A/DIV2 非同步 → 跨 group → 不分析</span></pre>
+
+ <div class="note nwarn"><span class="ni">⚠️</span>
+ <span><strong>重要：</strong>設了 -asynchronous 只是讓工具不分析那條路徑，
+ 不代表電路真的安全。你的 RTL 必須有正確的 CDC 同步器（2-FF Sync、MUX Sync 等），
+ set_clock_groups 只是告訴工具「我已經處理了，不用幫我分析」。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="cg_exclusive" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_groups -exclusive</span><span class="cbadge bb">CLOCK GROUPS</span><span class="importance">★★★★ MUX 時鐘必用</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 宣告這幾個時鐘在功能上互斥——任何時刻只有一個在工作（典型場景：Glitch-free Clock MUX）。
+ 工具跳過跨 group 的路徑分析（Setup 和 Hold 都跳過）。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 與 -asynchronous 的本質差異</div>
+ <p>
+ <strong>-asynchronous：</strong> 時鐘完全獨立，沒有任何相位關係，來自不同源頭。<br>
+ <strong>-exclusive：</strong> 時鐘可能來自同一個 master（或同一個 MUX 輸出點），
+ 但在邏輯上互斥——電路上它們的 generated_clock 定義在同一個 pin 上，
+ 工具如果不加 exclusive，會嘗試分析從 clk_mux_a 發出、clk_mux_b 接收的路徑，
+ 產生荒謬的 timing 結果。<br><br>
+ 從 STA 行為看，-exclusive 和 -asynchronous 的效果一樣（都跳過跨 group 路徑）。
+ 差別在語義：用 -exclusive 更明確地表達「互斥」而非「非同步」。
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># Glitch-free Clock MUX 完整 SDC</span>
+
+<span class="cm"># Step 1：定義兩個 master clock</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10</span> <span class="kw">-name</span> <span class="st">CLK_A</span> [<span class="ob">get_ports</span> CLK_A]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">20</span> <span class="kw">-name</span> <span class="st">CLK_B</span> [<span class="ob">get_ports</span> CLK_B]
+
+<span class="cm"># Step 2：在 MUX 輸出 pin 上定義兩個 generated clock（-add 必填！）</span>
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_mux_a</span> <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK_A] \
+    <span class="kw">-divide_by</span> <span class="nm">1</span> <span class="kw">-add</span> [<span class="ob">get_pins</span> u_clkmux/Y]
+<span class="fn">create_generated_clock</span> <span class="kw">-name</span> <span class="st">clk_mux_b</span> <span class="kw">-source</span> [<span class="ob">get_ports</span> CLK_B] \
+    <span class="kw">-divide_by</span> <span class="nm">1</span> <span class="kw">-add</span> [<span class="ob">get_pins</span> u_clkmux/Y]
+
+<span class="cm"># Step 3：宣告互斥</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-exclusive</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> clk_mux_a] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> clk_mux_b]
+
+<span class="cm"># Step 4：搭配 case_analysis（選擇分析哪個路徑）</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> CLK_SEL]   <span class="cm"># 只分析 CLK_A 路徑</span>
+<span class="cm"># 或</span>
+<span class="fn">set_case_analysis</span> <span class="nm">1</span> [<span class="ob">get_ports</span> CLK_SEL]   <span class="cm"># 只分析 CLK_B 路徑</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="cg_physically" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_groups -physically_exclusive</span><span class="cbadge bb">CLOCK GROUPS</span><span class="importance">★★★ MCMM 必用</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 宣告這幾個時鐘在「物理上」不可能同時存在——即使在同一塊矽晶片上，
+ 它們永遠不會同時被激活（典型：不同 Mode 的時鐘，功能模式 vs 掃描模式）。
+ 工具跳過 Setup 和 Hold 分析（比 logically_exclusive 更強）。
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 與 -exclusive 的差異：Hold 分析</div>
+ <p>
+ <strong>-exclusive：</strong> 跳過 Setup，也跳過 Hold<br>
+ <strong>-physically_exclusive：</strong> 跳過 Setup，也跳過 Hold<br>
+ <em>（Setup+Hold 行為相同！）</em><br><br>
+ <strong>真正的差別在於工具的內部實作：</strong><br>
+ -physically_exclusive 讓工具知道這些時鐘的時鐘樹可以「物理上共享」（share CTS buffer），
+ 因為它們永遠不會同時工作。這對 Post-CTS 的時鐘樹分析有影響。<br><br>
+ <strong>MCMM 典型用途：</strong>
+ 不同 Scenario 使用不同時鐘（Func/Scan/BIST），
+ 每個 Scenario 對應一個時鐘，不同 Scenario 的時鐘物理上互斥。
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># MCMM：Func / Scan / BIST 三個 mode 各自的時鐘</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10</span>   <span class="kw">-name</span> <span class="st">CLK_FUNC</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">100</span>  <span class="kw">-name</span> <span class="st">CLK_SCAN</span> [<span class="ob">get_ports</span> CLK]  <span class="cm"># 慢速 Scan</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">1000</span> <span class="kw">-name</span> <span class="st">CLK_BIST</span> [<span class="ob">get_ports</span> CLK]  <span class="cm"># BIST 極慢</span>
+
+<span class="cm"># 這三個時鐘物理上互斥（不同 mode）</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-physically_exclusive</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_FUNC] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SCAN] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_BIST]
+
+<span class="cm"># 在各個 Scenario 下設定 case_analysis 確認模式</span>
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">func_setup</span>
+<span class="fn">current_scenario</span> <span class="st">func_setup</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> SCAN_EN]
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> BIST_MODE]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="cg_logically" data-cat="clock">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_clock_groups -logically_exclusive</span><span class="cbadge bb">CLOCK GROUPS</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 宣告時鐘在「邏輯上」互斥（不同時工作），但工具仍然對跨 group 的路徑做 Hold 分析。
+ 這是四種模式中最特殊的一個。
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 與其他模式的核心差異</div>
+ <p>
+ <strong>-asynchronous / -exclusive / -physically_exclusive：</strong><br>
+ Setup 和 Hold 都跳過。<br><br>
+ <strong>-logically_exclusive：</strong><br>
+ Setup 跳過（邏輯上互斥，不會有 setup timing 問題），<br>
+ 但 <strong>Hold 繼續分析</strong>（物理上可能有短路徑造成 Hold violation）。<br><br>
+ <strong>使用場景：</strong>
+ 兩個邏輯上互斥的時鐘，但它們的時鐘樹在物理上有部分重疊（共用某些 buffer），
+ 共用 buffer 的路徑仍然可能有 Hold violation，所以需要繼續分析 Hold。
+ </p>
+ </div>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_clock_groups</span> <span class="kw">-logically_exclusive</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> clk_mode_a] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> clk_mode_b]
+<span class="cm"># → 跨 group 的 Setup：不分析</span>
+<span class="cm"># → 跨 group 的 Hold：仍然分析（這是和其他三種的唯一差別）</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="cg_table" data-cat="clock">
+ <table class="cmp">
+ <thead>
+ <tr><th>模式</th><th>跨 group Setup 分析？</th><th>跨 group Hold 分析？</th><th>典型場景</th><th>語義</th></tr>
+ </thead>
+ <tbody>
+ <tr><td><span class="mono">-asynchronous</span></td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>不同晶振來源的時鐘<br>SPI_CLK vs SYS_CLK</td><td>時鐘完全無關，各自獨立</td></tr>
+ <tr><td><span class="mono">-exclusive</span></td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>Clock MUX 選其一<br>clk_mux_a vs clk_mux_b</td><td>功能上互斥（MUX 選擇）</td></tr>
+ <tr><td><span class="mono">-physically_exclusive</span></td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>MCMM 不同 Mode<br>CLK_FUNC vs CLK_SCAN</td><td>物理上不可能同時存在</td></tr>
+ <tr><td><span class="mono">-logically_exclusive</span></td><td><span class="no">✗ 跳過</span></td><td><span class="yes">✓ 仍然分析</span></td><td>邏輯互斥但物理時鐘樹部分共享</td><td>邏輯互斥，但 Hold 仍需保護</td></tr>
+ </tbody>
+ </table>
+ <div class="note ntip"><span class="ni">✅</span>
+ <span><strong>選哪個的口訣：</strong>
+ 時鐘來自不同源？→ asynchronous。
+ 同一個 MUX 輸出的多個 generated clock？→ exclusive。
+ MCMM 不同 mode 的時鐘？→ physically_exclusive。
+ 邏輯互斥但還是要保 Hold？→ logically_exclusive。</span>
+ </div>
+</div>
+
+<div class="ch" id="ch5" data-cat="io">
+ <span class="ch-num">CH 05</span>
+ <div><h2>IO 約束指令</h2>
+ <p>定義邊界訊號的時序關係——決定第一個 FF 和最後一個 FF 的可用 timing budget</p></div>
+</div>
+
+<div class="sec" id="set_input_delay" data-cat="io">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_input_delay</span><span class="cbadge bc">I/O</span><span class="importance">★★★★★</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：這個 input port 的訊號，在時鐘邊沿後（或前）多少 ns 才穩定到達。
+ 工具用這個值計算「port → 第一個 FF」這段組合邏輯的可用 timing budget。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：input_delay 如何影響 STA</div>
+ <p>
+ 假設：period = 10ns，set_input_delay -max 3.0<br><br>
+ 工具計算 DAT（Data Arrival Time at first FF）：<br>
+ <code>DAT = T_launch_clk + input_delay_max + T_comb_port_to_FF</code><br>
+ = 0 + 3.0 + T_comb<br><br>
+ Setup slack = (0 + 10 − setup_ff − uncertainty) − (0 + 3.0 + T_comb)<br>
+ = (10 − setup_ff − uncertainty − 3.0) − T_comb<br><br>
+ 結論：input_delay 越大，留給 port→FF 組合邏輯的時間越少。<br><br>
+ <strong>-max vs -min 的用途：</strong><br>
+ -max：worst-case（訊號最晚到達），用於 <strong>Setup 分析</strong><br>
+ -min：best-case（訊號最早到達），用於 <strong>Hold 分析</strong><br><br>
+ <strong>-min 可以是負值！</strong> 代表訊號在 clock edge 之前就已改變。
+ </p>
+ </div>
+
+ <div class="timing">Input Delay 時序示意（period=10ns，input_delay_max=3ns）：
+
+CLK: __|‾‾‾‾‾|_____|‾‾‾‾‾|___
+ 0 10
+
+DATA_IN 最晚在 t=3ns 到達 port：
+ _____|‾‾穩定‾‾‾‾‾‾‾‾‾‾‾|_
+ ↑
+ 3ns = input_delay_max
+
+port → first_FF 組合邏輯可用時間：
+ 10 − 3.0（input_delay）− 0.2（setup_ff）− 0.3（uncertainty）= 6.5ns</div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>影響哪個分析</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-max &lt;ns&gt;</span></td><td class="pd">最大 input delay（訊號最晚到達）。</td><td class="pm">Setup 分析（worst case）</td></tr>
+ <tr><td><span class="pn">-min &lt;ns&gt;</span></td><td class="pd">最小 input delay（訊號最早到達）。可為負值。</td><td class="pm">Hold 分析（best case）</td></tr>
+ <tr><td><span class="pn">-clock &lt;name&gt;</span></td><td class="pd">相對哪個時鐘的邊沿計算。多時鐘設計必填。</td><td class="pm">決定 launch edge 的時間</td></tr>
+ <tr><td><span class="pn">-clock_fall</span></td><td class="pd">相對時鐘下降沿計算（DDR 輸入）。</td><td class="pm">DDR 設計：上升沿和下降沿各設一次</td></tr>
+ <tr><td><span class="pn">-add_delay</span></td><td class="pd">新增約束，不覆蓋已有的（用於同一個 port 有多個時鐘約束）。</td><td class="pm">SDR/DDR 同時有約束時使用</td></tr>
+ <tr><td><span class="pn">-network_latency_included</span></td><td class="pd">宣告這個 delay 值已包含了 clock network latency。</td><td class="pm">Post-CTS 用，Pre-CTS 不需要</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># 基本：所有輸入（排除時鐘 port 本身）</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">3.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] \
+    [<span class="ob">remove_from_collection</span> [<span class="ob">all_inputs</span>] [<span class="ob">get_ports</span> CLK]]
+<span class="fn">set_input_delay</span> <span class="kw">-min</span> <span class="nm">0.5</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] \
+    [<span class="ob">remove_from_collection</span> [<span class="ob">all_inputs</span>] [<span class="ob">get_ports</span> CLK]]
+
+<span class="cm"># SPI 輸入（MOSI、CS_N 相對 SPI_CLK）</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">5.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    [<span class="ob">get_ports</span> {MOSI CS_N}]
+<span class="fn">set_input_delay</span> <span class="kw">-min</span> <span class="nm">1.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    [<span class="ob">get_ports</span> {MOSI CS_N}]
+
+<span class="cm"># DDR 輸入（上升沿和下降沿各設一條）</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">1.5</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_DDR] \
+    [<span class="ob">get_ports</span> DATA_IN]
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">1.5</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_DDR] \
+    <span class="kw">-clock_fall</span> <span class="kw">-add_delay</span> [<span class="ob">get_ports</span> DATA_IN]
+
+<span class="cm"># Virtual Clock：沒有實體時鐘 port 進來，但 IO 有時序</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10</span> <span class="kw">-name</span> <span class="st">VIRT_CLK</span>   <span class="cm"># 虛擬時鐘，不接 port</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">3.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> VIRT_CLK] [<span class="ob">all_inputs</span>]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_output_delay" data-cat="io">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_output_delay</span><span class="cbadge bc">I/O</span><span class="importance">★★★★★</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：output port 的訊號，在時鐘邊沿後多少 ns 內必須穩定
+ （下游電路的 setup time + PCB trace delay）。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：output_delay 如何影響 STA</div>
+ <p>
+ 假設：period = 10ns，set_output_delay -max 2.0<br><br>
+ 工具計算最後一個 FF → port 的路徑：<br>
+ DRT = T_period − output_delay_max − setup_ff_downstream（通常已含在 output_delay 裡）<br>
+ = 10 − 2.0 = 8.0ns<br><br>
+ 也就是說：從最後一個 FF launch，到訊號穩定在 output port，只有 8ns。<br>
+ 組合邏輯越多（或 FF 距離 port 越遠），Setup slack 越小。<br><br>
+ <strong>-min 的特殊性：</strong><br>
+ -min 可以是負值，代表訊號允許在時鐘邊沿之前提早改變。
+ Hold 分析：Min DAT at port ≥ output_delay_min（訊號不能比下游要求的更早改變）。
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># 所有輸出</span>
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">2.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] [<span class="ob">all_outputs</span>]
+<span class="fn">set_output_delay</span> <span class="kw">-min</span> <span class="nm">-0.5</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] [<span class="ob">all_outputs</span>]
+<span class="cm"># -min 為負：訊號可以在 CLK edge 前 0.5ns 就提早穩定，下游允許這樣</span>
+
+<span class="cm"># 特定輸出（DA bus 到 Analog，output_delay 更嚴格）</span>
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">1.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_PIXEL] \
+    [<span class="ob">get_ports</span> DA*]
+
+<span class="cm"># DDR 輸出</span>
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">1.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_DDR] [<span class="ob">get_ports</span> DOUT]
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">1.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_DDR] \
+    <span class="kw">-clock_fall</span> <span class="kw">-add_delay</span> [<span class="ob">get_ports</span> DOUT]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_driving_cell" data-cat="io">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_driving_cell</span><span class="cbadge bc">I/O</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：input port 是被哪種 Standard Cell 驅動的，讓工具計算輸入訊號抵達 port 時的 Slew（轉換斜率）。
+ 影響第一級邏輯的 propagation delay 計算。
+ </div>
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制</div>
+ <p>
+ 不設 → 工具假設 input 是無限強的驅動（ideal source），input slew = 0，
+ 第一級組合邏輯的 delay 被低估，STA 偏樂觀。<br>
+ 設了 driving cell → 工具用指定 cell 的輸出 slew 查表，得到更真實的第一級 delay。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_driving_cell</span> <span class="kw">-lib_cell</span> <span class="st">BUFX4</span> <span class="kw">-library</span> <span class="st">slow</span> [<span class="ob">all_inputs</span>]
+<span class="cm"># 指定特定 port 用不同 driving cell</span>
+<span class="fn">set_driving_cell</span> <span class="kw">-lib_cell</span> <span class="st">BUFX8</span> <span class="kw">-library</span> <span class="st">slow</span> [<span class="ob">get_ports</span> DATA_BUS*]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_load" data-cat="io">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_load</span><span class="cbadge bc">I/O</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：output port 接了多少電容負載（PCB trace + 下游晶片輸入電容），
+ 讓工具決定要用多大驅動力的 Output Buffer，並計算真實的輸出 slew 和 delay。
+ </div>
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制</div>
+ <p>
+ 不設 → 工具假設 output 無負載（ideal load），output buffer 選最小的，
+ 真實板上驅動力不足，訊號 slew 差，可能造成 SI（Signal Integrity）問題。<br>
+ 設了 set_load → 工具選足夠強的 output buffer，並計算真實 output slew，
+ 讓 output_delay 計算更準確。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_load</span> <span class="nm">0.010</span> [<span class="ob">all_outputs</span>]          <span class="cm"># 10fF，輕負載</span>
+<span class="fn">set_load</span> <span class="nm">0.050</span> [<span class="ob">get_ports</span> DA*]        <span class="cm"># 50fF，DA bus 重負載（多條 PCB trace）</span>
+<span class="fn">set_load</span> <span class="nm">0.100</span> [<span class="ob">get_ports</span> DATA_BUS*]  <span class="cm"># 100fF，多顆下游晶片</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch6" data-cat="path">
+ <span class="ch-num">CH 06</span>
+ <div><h2>路徑例外指令</h2>
+ <p>最難也最重要——錯用會讓工具對真實 violation 視而不見</p></div>
+</div>
+
+<div class="sec" id="set_false_path" data-cat="path">
+ <div class="card">
+ <div class="card-top">
+ <span class="cmd">set_false_path</span>
+ <span class="cbadge bd">PATH EXCEPTION</span>
+ <span class="importance">★★★★★ 最常被誤用</span>
+ </div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：「這條路徑在現實中永遠不會造成 timing 問題，請完全跳過分析和優化。」
+ 工具對這條路徑既不計算 Slack，也不做任何優化。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：工具跳過了什麼</div>
+ <p>
+ 設了 false_path 後，工具對這條路徑：<br>
+ · 不計算 Setup slack → 不知道 data 來不來得及<br>
+ · 不計算 Hold slack → 不知道 data 是否太快<br>
+ · 不對這條路徑做任何 sizing、buffering、logic restructuring<br>
+ · 這條路徑在 timing report 中完全消失<br><br>
+ <strong>正確使用場景（真的不需要分析的路徑）：</strong><br>
+ 1. <strong>Reset/Test 控制訊號：</strong>非同步 reset 不受 clock 約束<br>
+ 2. <strong>CDC 已同步路徑：</strong>已用 2-FF Sync 處理，跨域路徑不需 STA<br>
+ 3. <strong>互斥的 MUX 路徑：</strong>兩條路徑不可能同時有訊號<br>
+ 4. <strong>Test Mode 路徑：</strong>掃描測試時功能路徑不活動<br><br>
+ <strong>⚠️ 絕對錯誤用法：</strong>
+ 用 false_path 來「解決」timing violation！這只是讓工具閉眼，
+ 矽片出來一樣 fail，而且工具不報告，你根本不知道。
+ </p>
+ </div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>備註</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">-from &lt;object&gt;</span></td><td class="pd">路徑起點（clock、port、cell、pin）。</td><td class="pm">可以是時鐘物件（跨域）或具體 cell</td></tr>
+ <tr><td><span class="pn">-to &lt;object&gt;</span></td><td class="pd">路徑終點。</td><td class="pm">不設代表從 -from 到所有終點</td></tr>
+ <tr><td><span class="pn">-through &lt;object&gt;</span></td><td class="pd">路徑必須經過的 cell/pin（精確限定）。</td><td class="pm">避免誤傷其他路徑</td></tr>
+ <tr><td><span class="pn">-setup</span></td><td class="pd">只對 Setup 分析設 false path。</td><td class="pm">較少用</td></tr>
+ <tr><td><span class="pn">-hold</span></td><td class="pd">只對 Hold 分析設 false path。</td><td class="pm">較少用</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例（5 個真實場景）</div>
+ <pre class="code"><span class="cm"># ① Reset / Test 控制訊號（非同步，無需 STA）</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> RST_N]
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> {SCAN_EN TEST_MODE BIST_MODE}]
+
+<span class="cm"># ② CDC 已同步路徑（雙向都要設）</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_clocks</span> CLK_SPI] <span class="kw">-to</span> [<span class="ob">get_clocks</span> CLK_SYS]
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_clocks</span> CLK_SYS] <span class="kw">-to</span> [<span class="ob">get_clocks</span> CLK_SPI]
+<span class="cm"># 等效寫法（更簡潔）：</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-asynchronous</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SPI] <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SYS]
+
+<span class="cm"># ③ MUX Synchronizer：Toggle FF 已由 2-FF 接收，跨域不分析</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_cells</span> u_mux_sync/toggle_tx_reg]
+
+<span class="cm"># ④ 四相交握 REQ/ACK 訊號（2-FF Sync 輸入）</span>
+<span class="fn">set_false_path</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> req_tx_reg] <span class="kw">-to</span> [<span class="ob">get_cells</span> sync_req_1_reg]
+<span class="fn">set_false_path</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> ack_rx_reg]  <span class="kw">-to</span> [<span class="ob">get_cells</span> sync_ack_1_reg]
+
+<span class="cm"># ⑤ 互斥 MUX 路徑（用 -through 精確限定）</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> DATA_A] \
+    <span class="kw">-through</span> [<span class="ob">get_pins</span> u_mux/B] \
+    <span class="kw">-to</span> [<span class="ob">get_cells</span> u_result_reg]
+<span class="cm"># 只有 -through u_mux/B 這條 branch 被設成 false，A branch 不受影響</span></pre>
+
+ <div class="note ndn"><span class="ni">🚫</span>
+ <span><strong>絕對禁止：</strong>
+ 在 timing report 看到 violation 時，用 set_false_path 讓它消失。
+ 這是 IC 設計職業生涯中最危險的操作之一。
+ 正確做法：找到 critical path，縮短組合邏輯、插 Pipeline Register、換更快的 cell。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_multicycle_path" data-cat="path">
+ <div class="card">
+ <div class="card-top">
+ <span class="cmd">set_multicycle_path</span>
+ <span class="cbadge bd">PATH EXCEPTION</span>
+ <span class="importance">★★★★★ Hold 配對必做</span>
+ </div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：「這條路徑的資料允許花 N 個 cycle 才需要穩定。」
+ 工具把 Required Time 往後推 N 個 cycle，大幅放鬆這條路徑的 Setup timing 要求。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：MCP 改變了什麼方程式</div>
+ <p>
+ 正常 STA（1-cycle path）：<br>
+ DRT = T_launch_edge + 1×period − setup_ff = 0 + 10 − 0.2 = 9.8ns<br><br>
+ set_multicycle_path 3 -setup：<br>
+ DRT = T_launch_edge + <strong>3</strong>×period − setup_ff = 0 + <strong>30</strong> − 0.2 = 29.8ns<br><br>
+ 組合邏輯現在有 29.8ns 可以用！（原本只有 9.8ns）<br><br>
+ <strong>但是：Hold 分析出了問題！</strong><br>
+ Hold 分析的 capture edge 預設是 setup capture edge − 1 cycle。<br>
+ 原本：setup capture = edge 1，hold capture = edge 0（合理）。<br>
+ MCP 3 之後：setup capture = edge 3，hold capture = edge 2（不合理！）<br><br>
+ Hold slack = Min_DAT − Hold_DRT<br>
+ = (0 + min_clk2q + min_comb) − (T_edge_2 + hold_ff)<br>
+ = 很小的值 − 20ns+hold_ff → 大量負 slack！<br><br>
+ <strong>解法：必須同時設 -hold N-1：</strong><br>
+ set_multicycle_path 2 -hold：把 hold capture edge 拉回到 edge 1，
+ Hold 分析恢復正常。
+ </p>
+ </div>
+
+ <div class="timing">MCP 時序示意（N=3 setup，N-1=2 hold）：
+
+CLK edge: 0 1 2 3 4 5 6 7 8
+ ‾‾‾‾ ‾‾‾‾ ‾‾‾‾ ‾‾‾‾ ‾‾‾‾ ‾‾‾‾ ‾‾‾‾ ‾‾‾‾ ‾
+
+Launch edge = 0
+
+正常 STA：Capture edge = 1（setup），capture = 0（hold）
+MCP -setup 3：Capture edge = 3（setup）→ 有 3T 時間！
+ 但 hold capture edge 變成 2 → NG！
+MCP -hold 2： Hold capture edge 補回 1 → OK！
+
+結果：Launch 0 → Setup capture 3（有 30ns）
+ Launch 0 → Hold capture 1（正常 10ns hold check）</div>
+
+ <div class="pt">▸ 完整參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>必要性</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">N（正整數）</span></td><td class="pd">允許的 cycle 數。</td><td class="pm">必填</td></tr>
+ <tr><td><span class="pn">-setup</span></td><td class="pd">對 Setup 分析套用 N-cycle 寬鬆。</td><td class="pm">必填</td></tr>
+ <tr><td><span class="pn">-hold</span></td><td class="pd">對 Hold 分析補償（通常 = setup_cycles − 1）。</td><td class="pm"><strong>必須同時設！</strong></td></tr>
+ <tr><td><span class="pn">-start</span></td><td class="pd">cycle 從 launch clock 算（預設）。</td><td class="pm">同頻域路徑</td></tr>
+ <tr><td><span class="pn">-end</span></td><td class="pd">cycle 從 capture clock 算。</td><td class="pm">跨頻率域（fast → slow）路徑</td></tr>
+ <tr><td><span class="pn">-from / -to / -through</span></td><td class="pd">指定路徑範圍（同 set_false_path）。</td><td class="pm">精確限定，避免誤傷</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># ① 3-cycle 除法器（必須成對！）</span>
+<span class="fn">set_multicycle_path</span> <span class="nm">3</span> <span class="kw">-setup</span> <span class="kw">-from</span> [<span class="ob">get_cells</span> u_div/reg*]
+<span class="fn">set_multicycle_path</span> <span class="nm">2</span> <span class="kw">-hold</span>  <span class="kw">-from</span> [<span class="ob">get_cells</span> u_div/reg*]
+
+<span class="cm"># ② 配置暫存器（每 N cycle 才更新一次）</span>
+<span class="fn">set_multicycle_path</span> <span class="nm">4</span> <span class="kw">-setup</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_cfg/cfg_reg*] \
+    <span class="kw">-to</span>   [<span class="ob">get_cells</span> u_proc/data_reg*]
+<span class="fn">set_multicycle_path</span> <span class="nm">3</span> <span class="kw">-hold</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_cfg/cfg_reg*] \
+    <span class="kw">-to</span>   [<span class="ob">get_cells</span> u_proc/data_reg*]
+
+<span class="cm"># ③ 跨頻率域（slow→fast，用 -end 以 capture clock 計算）</span>
+<span class="cm"># CLK_SLOW(50MHz, period=20ns) → CLK_FAST(100MHz, period=10ns)</span>
+<span class="cm"># 每 2 個 FAST cycle 才取樣一次 SLOW 的資料</span>
+<span class="fn">set_multicycle_path</span> <span class="nm">2</span> <span class="kw">-setup</span> <span class="kw">-end</span> \
+    <span class="kw">-from</span> [<span class="ob">get_clocks</span> CLK_SLOW] <span class="kw">-to</span> [<span class="ob">get_clocks</span> CLK_FAST]
+<span class="fn">set_multicycle_path</span> <span class="nm">1</span> <span class="kw">-hold</span>  <span class="kw">-end</span> \
+    <span class="kw">-from</span> [<span class="ob">get_clocks</span> CLK_SLOW] <span class="kw">-to</span> [<span class="ob">get_clocks</span> CLK_FAST]</pre>
+
+ <div class="note nwarn"><span class="ni">⚠️</span>
+ <span><strong>最常犯的錯誤：</strong>只設 -setup 忘記設 -hold N-1，
+ 工具會報出大量假 Hold Violation（有時候幾百條），
+ 讓工程師誤以為設計有問題，花大量時間 debug 假問題。
+ <strong>永遠成對設定。</strong></span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_max_delay" data-cat="path">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_max_delay / set_min_delay</span><span class="cbadge bd">PATH EXCEPTION</span><span class="importance">★★★★ CDC Data path 關鍵</span></div>
+ <div class="cbody">
+ <div class="desc">
+ <strong>set_max_delay</strong>：直接指定某路徑的最大允許延遲（取代 create_clock 算出的值）。<br>
+ <strong>-datapath_only</strong>：最重要的 flag——只看 RC 延遲，完全不考慮 clock skew/uncertainty。
+ CDC Data path 約束的標準做法。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ -datapath_only 的底層含義</div>
+ <p>
+ 一般的 set_max_delay：<br>
+ DRT = max_delay_value（覆蓋 period），但仍然考慮 clock skew 和 uncertainty<br><br>
+ set_max_delay <strong>-datapath_only</strong>：<br>
+ DRT = max_delay_value，<strong>完全不加 clock timing equation</strong><br>
+ 工具只檢查：T_comb ≤ max_delay_value<br>
+ 不考慮 clock 從哪來、skew 是多少、uncertainty 是多少<br><br>
+ <strong>為什麼 CDC Data path 要用 -datapath_only？</strong><br>
+ MUX Synchronizer 的 Data bus 跨越異步 clock domain，
+ 不能套用一般的 setup/hold clock timing equation（因為根本沒有時鐘關係）。<br>
+ 只需要確保：data 在 RX 的 clock edge 取樣前已穩定。<br>
+ 這等同於：T_comb(TX_hold → RX_FF) ≤ RX_period − RX_setup
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># MUX Synchronizer Data path（CDC 標準做法）</span>
+<span class="cm"># TX hold reg → RX sample reg，只限制 RC delay，不做 clock timing</span>
+<span class="fn">set_max_delay</span> <span class="kw">-datapath_only</span> <span class="nm">14.29</span> \   <span class="cm"># 等於 RX period（70MHz）</span>
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_sync/data_hold_reg*] \
+    <span class="kw">-to</span>   [<span class="ob">get_cells</span> u_sync/u_rx/sample_reg*]
+
+<span class="cm"># 一般 set_max_delay（沒有 -datapath_only）：用於普通跨域限制</span>
+<span class="fn">set_max_delay</span> <span class="nm">5.0</span> \
+    <span class="kw">-from</span> [<span class="ob">get_ports</span> FAST_IN] \
+    <span class="kw">-to</span>   [<span class="ob">get_cells</span> u_proc/result_reg*]
+
+<span class="cm"># set_min_delay：限制最短延遲（Hold 相關）</span>
+<span class="fn">set_min_delay</span> <span class="nm">0.5</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_tx/out_reg*] \
+    <span class="kw">-to</span>   [<span class="ob">get_ports</span> DATA_OUT*]</pre>
+
+ <div class="note nwarn"><span class="ni">⚠️</span>
+ <span><strong>-datapath_only 使用限制：</strong>
+ 只用在 CDC data path 或已確認不需要 clock skew 考量的路徑。
+ 如果在一般同步路徑誤用 -datapath_only，工具跳過 OCV 分析，
+ sign-off 偏樂觀，tape-out 後可能 fail。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch7" data-cat="env">
+ <span class="ch-num">CH 07</span>
+ <div><h2>環境設定指令</h2>
+ <p>PVT Corner、Wire Load Model、DRC 限制——讓工具在正確的假設條件下優化</p></div>
+</div>
+
+<div class="sec" id="set_operating_conditions" data-cat="env">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_operating_conditions</span><span class="cbadge be">ENVIRONMENT</span><span class="importance">★★★★★</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 指定合成使用哪個 PVT Corner（Process/Voltage/Temperature）的 Library。
+ 工具根據這個 corner 決定每個 Standard Cell 的速度（fast/slow/typical）。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ PVT Corner 完整說明</div>
+ <p>
+ <strong>Process（製程）：</strong><br>
+ SS（Slow-Slow）：NMOS 和 PMOS 都偏慢（次標準製程，最差情況）<br>
+ FF（Fast-Fast）：NMOS 和 PMOS 都偏快（最佳製程）<br>
+ TT（Typical-Typical）：標準製程<br><br>
+ <strong>Voltage（電壓）：</strong><br>
+ 低電壓 → 電晶體開關更慢 → 電路更慢 → Setup 更難過<br>
+ 高電壓 → 電晶體開關更快 → 電路更快 → Hold 更難過<br><br>
+ <strong>Temperature（溫度）：</strong><br>
+ 高溫 → 電子移動率降低 → 速度更慢（對傳統 planar MOSFET）<br>
+ FinFET 注意：Temperature Inversion Effect，高溫不一定最慢！需要同時看多個溫度點。<br><br>
+ <strong>分析策略：</strong><br>
+ Setup：SS + 低壓 + 最慢溫度 → 電路最慢，最難滿足 setup<br>
+ Hold：FF + 高壓 + 最快溫度 → 電路最快，最難滿足 hold<br><br>
+ <strong>對 Slack 的影響：</strong><br>
+ SS Corner → T_comb 更大 → Setup Slack 更小<br>
+ FF Corner → T_comb 更小 → Hold Slack 更小（data 比 clock 更快到達 capture FF）
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># Setup 分析（最壞 corner）</span>
+<span class="fn">set_operating_conditions</span> <span class="kw">-max</span> <span class="st">"ss_0p9v_125c"</span> \
+    <span class="kw">-max_library</span> [<span class="ob">get_libs</span> slow]
+
+<span class="cm"># Hold 分析（最快 corner）</span>
+<span class="fn">set_operating_conditions</span> <span class="kw">-min</span> <span class="st">"ff_1p1v_m40c"</span> \
+    <span class="kw">-min_library</span> [<span class="ob">get_libs</span> fast]
+
+<span class="cm"># MCMM（同時分析多個 corner）</span>
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">func_setup</span>
+<span class="fn">current_scenario</span> <span class="st">func_setup</span>
+<span class="fn">set_scenario_options</span> <span class="kw">-scenarios</span> <span class="st">func_setup</span> <span class="kw">-setup</span> true <span class="kw">-hold</span> false
+<span class="fn">set_operating_conditions</span> <span class="st">"ss_0p9v_125c"</span>
+
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">func_hold</span>
+<span class="fn">current_scenario</span> <span class="st">func_hold</span>
+<span class="fn">set_scenario_options</span> <span class="kw">-scenarios</span> <span class="st">func_hold</span> <span class="kw">-setup</span> false <span class="kw">-hold</span> true
+<span class="fn">set_operating_conditions</span> <span class="st">"ff_1p1v_m40c"</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_wire_load_model" data-cat="env">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_wire_load_model</span><span class="cbadge be">ENVIRONMENT</span></div>
+ <div class="cbody">
+ <div class="desc">
+ Pre-APR 合成階段，告訴工具用哪個統計模型估算繞線 RC delay。
+ 因為合成時還沒有真實的繞線，工具用這個模型預測每條 net 的 RC。
+ </div>
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制</div>
+ <p>
+ Wire load model 根據 net 的 fan-out 數，查表得到預估的電阻和電容。
+ 這個值直接加進 T_comb 的計算裡，影響 Setup Slack。<br><br>
+ 選太小的 model → T_comb 被低估 → Slack 偏樂觀 → 後端 APR 後 timing 不過<br>
+ 選太大的 model → T_comb 被高估 → Slack 偏悲觀 → 合成過度優化，面積浪費<br><br>
+ DCG 流程讀入真實 Floorplan DEF 後，用更精確的 RC 取代 WLM。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_wire_load_model</span> <span class="kw">-name</span> <span class="st">"WireAreaLargest"</span> <span class="kw">-library</span> slow
+<span class="cm"># 自動選：工具根據設計面積選合適的 WLM</span>
+<span class="fn">set_wire_load_selection_group</span> <span class="st">"WireAreaTop"</span> <span class="kw">-library</span> slow</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_max_fanout" data-cat="env">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_max_fanout / set_max_transition / set_max_capacitance</span><span class="cbadge be">DRC</span></div>
+ <div class="cbody">
+ <div class="desc">
+ DRC（Design Rule Check）類約束。告訴工具電路的電氣特性不能超過這些限制，
+ 超過時工具自動插 buffer 修正。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 三個指令的原理與影響</div>
+ <p>
+ <strong>set_max_fanout N：</strong><br>
+ 一個 cell 輸出最多驅動 N 個 load。超過 → 工具插 buffer tree，把負載分散。<br>
+ 影響：fanout 過高的 net，slew 差，propagation delay 增加，Setup slack 減少。<br><br>
+ <strong>set_max_transition T：</strong><br>
+ 任何 net 的 slew 不能超過 T ns。超過 → 工具換更大驅動力的 cell 或插 buffer。<br>
+ 影響：slew 差 → 下游 FF 的 setup time 增大 → slack 減少；短路電流增大 → 功耗升高。<br><br>
+ <strong>set_max_capacitance C：</strong><br>
+ 任何 net 節點的電容負載不能超過 C pF。超過 → 工具換更強的 driver。<br>
+ 影響：電容過大 → propagation delay 增加 → timing 差；充電電流增大 → 功耗升高。
+ </p>
+ </div>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_max_fanout</span>      <span class="nm">20</span>   [<span class="ob">current_design</span>]
+<span class="fn">set_max_transition</span>  <span class="nm">0.3</span>  [<span class="ob">current_design</span>]
+<span class="fn">set_max_transition</span>  <span class="nm">0.1</span>  <span class="kw">-clock_path</span> [<span class="ob">current_design</span>]   <span class="cm"># 時鐘更嚴</span>
+<span class="fn">set_max_capacitance</span> <span class="nm">0.1</span>  [<span class="ob">current_design</span>]   <span class="cm"># 0.1pF</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch8" data-cat="cell">
+ <span class="ch-num">CH 08</span>
+ <div><h2>set_case_analysis</h2>
+ <p>告訴工具某個訊號在這個分析場景下固定為 0 或 1，消除 dead path</p></div>
+</div>
+
+<div class="sec" id="set_case_analysis" data-cat="cell">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_case_analysis</span><span class="cbadge bc">CASE ANALYSIS</span><span class="importance">★★★★ DFT/MCMM 必備</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：「在這個分析場景下，這個 port/pin 的值永遠是 0（或 1）。」
+ 工具會做邏輯化簡，只分析實際存在的路徑，消除 dead path 帶來的假 violation。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：工具做了什麼</div>
+ <p>
+ 假設 RTL 有：<code>assign out = sel ? data_b : data_a;</code><br><br>
+ <code>set_case_analysis 0 [get_ports sel]</code>：<br>
+ 工具知道 sel 永遠是 0 → out 永遠連接 data_a → data_b 那條路徑是 dead path。<br>
+ 工具：① 不分析 data_b 路徑的 timing；② 不對 data_b 路徑做任何優化。<br><br>
+ 效果：timing report 變乾淨（少了大量假 violation），工具 run time 縮短。<br><br>
+ <strong>與 set_false_path 的差別：</strong><br>
+ set_false_path 是針對「路徑」說「不分析」。<br>
+ set_case_analysis 是針對「訊號」說「這個值是固定的」，
+ 工具自動推算哪些路徑因此是 dead path，然後全部不分析。<br>
+ set_case_analysis 更「語義正確」，也讓工具自動推算邏輯化簡。
+ </p>
+ </div>
+
+ <div class="pt">▸ 參數說明</div>
+ <table class="par">
+ <thead><tr><th>參數</th><th>說明</th><th>備註</th></tr></thead>
+ <tbody>
+ <tr><td><span class="pn">0 / 1</span></td><td class="pd">固定為邏輯 0 或邏輯 1。</td><td class="pm">也可以寫 zero / one</td></tr>
+ <tr><td><span class="pn">rising / falling</span></td><td class="pd">對時鐘：固定只分析上升或下降沿觸發。</td><td class="pm">DDR 分析用</td></tr>
+ <tr><td><span class="pn">[object]</span></td><td class="pd">get_ports 或 get_pins。</td><td class="pm">必填</td></tr>
+ </tbody>
+ </table>
+
+ <div class="cl">▸ 完整範例（四個場景）</div>
+ <pre class="code"><span class="cm">##################################################</span>
+<span class="cm"># 場景 1：DFT Scan Mode（最重要的用途）</span>
+<span class="cm">##################################################</span>
+<span class="cm"># Functional Mode Scenario：SCAN_EN=0</span>
+<span class="cm"># → 工具只分析功能路徑，scan chain 路徑是 dead path</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> SCAN_EN]
+
+<span class="cm"># Scan Shift Mode Scenario：SCAN_EN=1</span>
+<span class="cm"># → 工具只分析 scan chain 路徑，功能路徑是 dead path</span>
+<span class="fn">set_case_analysis</span> <span class="nm">1</span> [<span class="ob">get_ports</span> SCAN_EN]
+
+<span class="cm">##################################################</span>
+<span class="cm"># 場景 2：Clock MUX 選擇</span>
+<span class="cm">##################################################</span>
+<span class="cm"># 分析 SEL=0 的 scenario（只分析 CLK_A 路徑）</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> CLK_SEL]
+<span class="cm"># 搭配 create_generated_clock -add 和 set_clock_groups -exclusive</span>
+
+<span class="cm">##################################################</span>
+<span class="cm"># 場景 3：ASIL-B 功能安全模式（你的車用設計）</span>
+<span class="cm">##################################################</span>
+<span class="cm"># 正常功能分析：BIST 和 Test 模式都關閉</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> BIST_MODE]
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> TEST_MODE]
+<span class="cm"># → Frame Signature 功能路徑正常分析</span>
+<span class="cm"># → BIST 測試路徑消失（dead path）→ 不干擾正常 timing</span>
+
+<span class="cm">##################################################</span>
+<span class="cm"># 場景 4：配置暫存器固定值</span>
+<span class="cm">##################################################</span>
+<span class="cm"># 某個 mode 暫存器在這個 scenario 固定為 1</span>
+<span class="fn">set_case_analysis</span> <span class="nm">1</span> [<span class="ob">get_pins</span> u_cfg/mode_reg/Q]
+<span class="cm"># 工具推算所有依賴這個 bit 的邏輯，消除不可能的路徑</span></pre>
+
+ <div class="note ndn"><span class="ni">🚫</span>
+ <span><strong>危險提醒：</strong>set_case_analysis 告訴工具「這條路不存在」，
+ 但如果你設錯（把實際會走到的路設成死路），工具不分析那條路，
+ tape-out 後才發現 timing fail，而且工具完全不報告。
+ 每條 set_case_analysis 必須有明確的設計文件或 mode 說明為依據。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch9" data-cat="cell">
+ <span class="ch-num">CH 09</span>
+ <div><h2>Cell 控制指令</h2>
+ <p>控制工具能對哪些 cell 做什麼操作——三條看起來像但機制完全不同</p></div>
+</div>
+
+<div class="sec" id="set_max_area" data-cat="cell">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_max_area</span><span class="cbadge bf">CELL/AREA</span></div>
+ <div class="cbody">
+ <div class="desc">設定合成後電路的面積上限。這是 PPA 三角中「Area」的直接控制旋鈕。
+ 設 0 代表「盡量壓縮面積」，工具全力優化面積。</div>
+ <div class="impact">
+ <div class="impact-title">▸ 影響機制</div>
+ <p>工具在 compile 時，在滿足 timing 約束的前提下，盡量選用面積小的 cell 和簡單的邏輯結構。
+ 設 0 → 工具在時序允許的範圍內全力壓面積 → 可能犧牲 timing margin。
+ 實務順序：先確保 timing 過，再加 set_max_area 0 做面積最小化（incremental compile）。</p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="fn">set_max_area</span> <span class="nm">0</span>       <span class="cm"># 盡量縮小</span>
+<span class="fn">set_max_area</span> <span class="nm">500000</span> <span class="cm"># 面積上限 500K 單位</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_dont_use" data-cat="cell">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_dont_use（完整版）</span><span class="cbadge bf">CELL CONTROL</span><span class="importance">★★★★</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具的 Library：合成過程中不要使用這種類型的 Standard Cell。
+ 作用在 <strong>library cell 類型</strong>（get_lib_cells），不是某個具體 instance。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 五種典型使用場景</div>
+ <p>
+ <strong>1. 禁用 Latch：</strong>防止工具推斷非預期的 Latch（RTL 寫不完整的 if-else 可能被推斷成 Latch）。<br>
+ 禁用所有 LATCH* cell 後，工具合成出 Latch 會改用 FF+Mux 結構，讓 lint 工具容易抓問題。<br><br>
+ <strong>2. 禁用弱驅動 cell（X1）：</strong>X1 cell 面積雖小但驅動力最弱，在 fanout 場景下不划算。
+ 禁用後工具從 X2 開始選，timing 和 area 反而更平衡。<br><br>
+ <strong>3. 低功耗：禁用 LVT cell：</strong>LVT（Low Vt）cell 速度快但漏電流大。
+ 在面積非關鍵的模組禁用 LVT，強制用 HVT 降低靜態功耗。<br><br>
+ <strong>4. DFT 覆蓋率：禁用 AOI/OAI gate：</strong>複雜邏輯 cell 在 ATPG 時難以測試，
+ 禁用後工具用 NAND/NOR+INV 結構，測試覆蓋率更高。<br><br>
+ <strong>5. 已知問題 cell：</strong>特定 library 版本的某個 cell 有 characterization 錯誤，直接禁用。
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># ① 禁用所有 Latch</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/LATCH*</span>]
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">fast/LATCH*</span>]
+
+<span class="cm"># ② 禁用 X1 弱驅動 cell</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/*X1</span>]
+
+<span class="cm"># ③ 低功耗：全設計禁用 LVT，critical path 模組解禁</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/LVT*</span>]
+<span class="cm"># 在 critical path module 局部解禁 LVT</span>
+<span class="cm"># （在那個 module 的 context 下執行）</span>
+<span class="fn">set_dont_use</span> <span class="kw">-false</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/LVT_BUF*</span>]
+
+<span class="cm"># ④ DFT：禁用複雜 cell</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/AOI*</span>]
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/OAI*</span>]
+
+<span class="cm"># ⑤ 禁用時鐘路徑上的 INV（防止相位翻轉）</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/CLKINV*</span>]
+
+<span class="cm"># 先全禁，再選擇性解禁</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/*</span>]
+<span class="fn">set_dont_use</span> <span class="kw">-false</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/AND*</span>]
+<span class="fn">set_dont_use</span> <span class="kw">-false</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/OR*</span>]
+<span class="fn">set_dont_use</span> <span class="kw">-false</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/DFF*</span>]
+<span class="fn">set_dont_use</span> <span class="kw">-false</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/BUF*</span>]</pre>
+
+ <div class="note ntip"><span class="ni">✅</span>
+ <span><strong>和 set_dont_touch 的根本差異：</strong>
+ set_dont_use → 作用在 library cell 類型（get_lib_cells），防止工具「使用」某類 cell。
+ set_dont_touch → 作用在具體 instance（get_cells），保護「已存在的」特定 cell 不被改動。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_dont_touch" data-cat="cell">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_dont_touch（完整版）</span><span class="cbadge bf">CELL CONTROL</span><span class="importance">★★★★ ECO 保護</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：這個具體的 cell instance 或 net，完全不能被動——
+ 不能 size、不能 remap、不能刪除、不能移動、不能在其輸出插 buffer。
+ 最強的保護指令。
+ </div>
+
+ <div class="prin">
+ <div class="prin-title">▸ 三種保護對象</div>
+ <p>
+ <strong>1. Cell Instance（get_cells）：</strong><br>
+ ECO 後手動修改的 cell → 不讓工具 re-compile 時改回去<br>
+ Analog/Custom 邊界的 cell → 固定邏輯結構<br>
+ 特定 ICG cell → 保持你選擇的 ICG 類型<br><br>
+ <strong>2. Net（get_nets）：</strong><br>
+ ECO 修復後的特定 net → 不讓工具插 buffer 改變路徑特性<br>
+ 手動繞線後的 net → 不讓工具改變連接關係<br><br>
+ <strong>3. Hierarchical Cell（整個 module）：</strong><br>
+ 第三方 IP → 不讓工具改變任何內部邏輯<br>
+ Memory Compiler 輸出 → 固定介面和內部結構
+ </p>
+ </div>
+
+ <div class="cl">▸ 完整範例</div>
+ <pre class="code"><span class="cm"># ① ECO 後保護手動修改的 cell</span>
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_eco/xnor_inst]
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_eco/or_gate_inst]
+
+<span class="cm"># ② 保護 net（不讓工具插 buffer）</span>
+<span class="fn">set_dont_touch</span> [<span class="ob">get_nets</span> u_eco/fix_net_1]
+
+<span class="cm"># ③ 保護整個 IP 模組</span>
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_customer_ip]
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_sram_32k]
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_otp_1kbit]
+
+<span class="cm"># ④ 查看哪些 cell 被 dont_touch 保護</span>
+<span class="fn">get_cells</span> <span class="kw">-filter</span> <span class="st">"dont_touch == true"</span>
+
+<span class="cm"># ⑤ 解除保護</span>
+<span class="fn">remove_attribute</span> [<span class="ob">get_cells</span> u_eco/xnor_inst] <span class="st">dont_touch</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_size_only" data-cat="cell">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_size_only</span><span class="cbadge bf">CELL CONTROL</span><span class="importance">★★★ ECO 彈性保護</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 告訴工具：這個 cell <strong>只能換大小（sizing）</strong>，不能改變邏輯類型，不能刪除，不能合併。
+ 是 set_dont_touch（完全不動）和沒有限制之間的中間地帶。
+ </div>
+
+ <div class="impact">
+ <div class="impact-title">▸ 三個指令的完整比較</div>
+ <p>
+ <strong>set_dont_use：</strong>對 library cell 類型，禁止工具使用這種 cell。影響所有新合成的 cell 選擇。<br><br>
+ <strong>set_size_only：</strong>對具體 instance，允許 sizing（換 BUFX2 → BUFX4 等），禁止 remap/delete。<br>
+ ECO 後最適用：保護你修的邏輯，但允許工具修 Hold（插 delay buffer）。<br><br>
+ <strong>set_dont_touch：</strong>對 cell instance/net/module，完全凍結，連 sizing 都不行。<br>
+ 最嚴格，用於第三方 IP 或不允許任何改動的 cell。
+ </p>
+ </div>
+
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># ECO 後：保護邏輯不被改，但允許 Hold violation 修正時 resize</span>
+<span class="fn">set_size_only</span> [<span class="ob">get_cells</span> u_eco/xnor_inst]
+<span class="fn">set_size_only</span> [<span class="ob">get_cells</span> u_eco/or_gate_inst]
+
+<span class="cm"># 然後做 incremental compile 只修 Hold</span>
+<span class="fn">compile_ultra</span> <span class="kw">-incremental</span> <span class="kw">-only_hold_time_fixing</span>
+<span class="cm"># 工具只對 set_size_only 的 cell 做 sizing，不改邏輯類型</span></pre>
+
+ <table class="cmp" style="margin-top:16px">
+ <thead><tr><th>指令</th><th>作用對象</th><th>Sizing？</th><th>Remap？</th><th>刪除？</th><th>最佳用途</th></tr></thead>
+ <tbody>
+ <tr><td><span class="mono">set_dont_use</span></td><td>lib cell 類型</td><td class="no">N/A</td><td class="no">禁止使用</td><td class="no">禁止使用</td><td>禁用 Latch/LVT/AOI</td></tr>
+ <tr><td><span class="mono">set_size_only</span></td><td>cell instance</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td>ECO 後 Hold 修正</td></tr>
+ <tr><td><span class="mono">set_dont_touch</span></td><td>cell/net/module</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td>完整凍結 IP/ECO cell</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch10" data-cat="example">
+ <span class="ch-num">CH 10</span>
+ <div><h2>完整實戰 SDC 範例</h2>
+ <p>整合所有指令的真實場景——你直接可以拿去改的模板</p></div>
+</div>
+
+<div class="sec" id="ex_single" data-cat="example">
+ <div class="card">
+ <div class="card-top"><span class="cmd">單時鐘設計完整 SDC</span><span class="cbadge ba">EXAMPLE</span></div>
+ <div class="cbody">
+ <pre class="code"><span class="cm">##################################################################</span>
+<span class="cm"># top_single_clk.sdc — Pre-CTS Synthesis SDC</span>
+<span class="cm"># Design：單時鐘 100MHz，55nm，Pre-APR</span>
+<span class="cm">##################################################################</span>
+
+<span class="cm">### 1. 時鐘定義 ###</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10.0</span> <span class="kw">-name</span> <span class="st">CLK</span> [<span class="ob">get_ports</span> CLK]
+
+<span class="cm"># Pre-CTS：ideal network + 預估參數</span>
+<span class="fn">set_ideal_network</span>    <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_ideal_transition</span> <span class="nm">0.10</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_clock_transition</span> <span class="nm">0.10</span> [<span class="ob">get_clocks</span> CLK]
+<span class="fn">set_clock_latency</span>    <span class="nm">0.40</span> [<span class="ob">get_clocks</span> CLK]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.30</span> [<span class="ob">get_clocks</span> CLK]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.15</span> [<span class="ob">get_clocks</span> CLK]
+
+<span class="cm"># Clock Gating Check（ICG Enable timing）</span>
+<span class="fn">set_clock_gating_check</span> <span class="kw">-setup</span> <span class="nm">0.20</span> <span class="kw">-hold</span> <span class="nm">0.10</span>
+
+<span class="cm"># Min pulse width</span>
+<span class="fn">set_min_pulse_width</span> <span class="kw">-high</span> <span class="nm">3.0</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_min_pulse_width</span> <span class="kw">-low</span>  <span class="nm">3.0</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm">### 2. IO 約束 ###</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">3.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] \
+    [<span class="ob">remove_from_collection</span> [<span class="ob">all_inputs</span>] [<span class="ob">get_ports</span> CLK]]
+<span class="fn">set_input_delay</span> <span class="kw">-min</span> <span class="nm">0.5</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] \
+    [<span class="ob">remove_from_collection</span> [<span class="ob">all_inputs</span>] [<span class="ob">get_ports</span> CLK]]
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">2.0</span>  <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] [<span class="ob">all_outputs</span>]
+<span class="fn">set_output_delay</span> <span class="kw">-min</span> <span class="nm">-0.5</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK] [<span class="ob">all_outputs</span>]
+<span class="fn">set_driving_cell</span> <span class="kw">-lib_cell</span> <span class="st">BUFX4</span> [<span class="ob">all_inputs</span>]
+<span class="fn">set_load</span> <span class="nm">0.010</span> [<span class="ob">all_outputs</span>]
+
+<span class="cm">### 3. 路徑例外 ###</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> {RST_N SCAN_EN TEST_MODE}]
+
+<span class="cm">### 4. Multi-cycle path（配置暫存器）</span>
+<span class="fn">set_multicycle_path</span> <span class="nm">4</span> <span class="kw">-setup</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_cfg/cfg_reg*] <span class="kw">-to</span> [<span class="ob">get_cells</span> u_proc/*]
+<span class="fn">set_multicycle_path</span> <span class="nm">3</span> <span class="kw">-hold</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_cfg/cfg_reg*] <span class="kw">-to</span> [<span class="ob">get_cells</span> u_proc/*]
+
+<span class="cm">### 5. Case Analysis（功能模式）</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> SCAN_EN]
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> TEST_MODE]
+
+<span class="cm">### 6. DRC ###</span>
+<span class="fn">set_max_fanout</span>      <span class="nm">20</span>   [<span class="ob">current_design</span>]
+<span class="fn">set_max_transition</span>  <span class="nm">0.30</span> [<span class="ob">current_design</span>]
+<span class="fn">set_max_transition</span>  <span class="nm">0.10</span> <span class="kw">-clock_path</span> [<span class="ob">current_design</span>]
+<span class="fn">set_max_capacitance</span> <span class="nm">0.10</span> [<span class="ob">current_design</span>]
+
+<span class="cm">### 7. 環境 ###</span>
+<span class="fn">set_operating_conditions</span> <span class="kw">-max</span> <span class="st">"ss_0p9v_125c"</span> <span class="kw">-max_library</span> slow
+<span class="fn">set_operating_conditions</span> <span class="kw">-min</span> <span class="st">"ff_1p1v_m40c"</span> <span class="kw">-min_library</span> fast
+<span class="fn">set_wire_load_model</span> <span class="kw">-name</span> <span class="st">"WireAreaLargest"</span> <span class="kw">-library</span> slow
+
+<span class="cm">### 8. Cell 保護 ###</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/LATCH*</span>]
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/*X1</span>]
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_customer_ip]
+<span class="fn">set_max_area</span> <span class="nm">0</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="ex_cdc" data-cat="example">
+ <div class="card">
+ <div class="card-top"><span class="cmd">CDC 多時鐘完整 SDC（你的 HX8719A）</span><span class="cbadge ba">EXAMPLE</span></div>
+ <div class="cbody">
+ <pre class="code"><span class="cm">##################################################################</span>
+<span class="cm"># hx8719a.sdc — SPI(20MHz)↔SYS(70MHz) CDC 完整 SDC</span>
+<span class="cm">##################################################################</span>
+
+<span class="cm">### 1. 兩個非同步時鐘 ###</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">50.0</span>  <span class="kw">-name</span> <span class="st">CLK_SPI</span> [<span class="ob">get_ports</span> SPI_CLK]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">14.29</span> <span class="kw">-name</span> <span class="st">CLK_SYS</span> [<span class="ob">get_ports</span> SYS_CLK]
+
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> {SPI_CLK SYS_CLK}]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.30</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.15</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm"># ICG Check（IP Clock Gating）</span>
+<span class="fn">set_clock_gating_check</span> <span class="kw">-setup</span> <span class="nm">0.20</span> <span class="kw">-hold</span> <span class="nm">0.10</span>
+<span class="fn">set_min_pulse_width</span> <span class="kw">-high</span> <span class="nm">4.0</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_min_pulse_width</span> <span class="kw">-low</span>  <span class="nm">4.0</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm">### 2. 宣告兩個時鐘非同步（跳過所有跨域路徑分析）</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-asynchronous</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SYS]
+
+<span class="cm">### 3. MUX Synchronizer CDC 約束 ###</span>
+<span class="cm"># Toggle 路徑：已由 2-FF Sync 接收，不做 STA</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_cells</span> u_mux_sync/toggle_tx_reg]
+
+<span class="cm"># Data path：只限制 RC delay，不做 clock timing</span>
+<span class="fn">set_max_delay</span> <span class="kw">-datapath_only</span> <span class="nm">14.29</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_mux_sync/data_hold_reg*] \
+    <span class="kw">-to</span>   [<span class="ob">get_cells</span> u_mux_sync/u_rx/sample_reg*]
+
+<span class="cm"># ACK 回路（2-FF Sync）</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_cells</span> u_mux_sync/u_rx/ack_reg]
+
+<span class="cm">### 4. 各域內的 IO 約束 ###</span>
+<span class="cm"># SPI domain 輸入</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">5.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    [<span class="ob">get_ports</span> {MOSI CS_N}]
+<span class="fn">set_input_delay</span> <span class="kw">-min</span> <span class="nm">1.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    [<span class="ob">get_ports</span> {MOSI CS_N}]
+
+<span class="cm"># SYS domain 輸出（DA bus 到 IP）</span>
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">2.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SYS] [<span class="ob">get_ports</span> DA*]
+
+<span class="cm">### 5. Case Analysis ###</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> {TEST_MODE SCAN_EN}]
+
+<span class="cm">### 6. False path ###</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> {RST_N TEST_MODE SCAN_EN}]
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> u_customer_ip]
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/LATCH*</span>]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="ex_auto" data-cat="example">
+ <div class="card">
+ <div class="card-top"><span class="cmd">車用 MCMM 完整 SDC（你的 HX8290H ASIL-B）</span><span class="cbadge ba">EXAMPLE</span></div>
+ <div class="cbody">
+ <pre class="code"><span class="cm">##################################################################</span>
+<span class="cm"># hx8290h_mcmm.sdc — AEC-Q100 Grade 2, ASIL-B, 105MHz</span>
+<span class="cm"># MCMM：func_setup + func_hold</span>
+<span class="cm">##################################################################</span>
+
+<span class="cm">### MCMM Scenario 1：Functional Setup（SS Corner）###</span>
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">func_setup</span>
+<span class="fn">current_scenario</span> <span class="st">func_setup</span>
+<span class="fn">set_scenario_options</span> <span class="kw">-scenarios</span> <span class="st">func_setup</span> <span class="kw">-setup</span> true <span class="kw">-hold</span> false
+<span class="fn">set_operating_conditions</span> <span class="st">"ss_0p9v_105c"</span>
+
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">9.524</span> <span class="kw">-name</span> <span class="st">CLK_PIXEL</span>  [<span class="ob">get_ports</span> CLK_PIX]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">25.0</span>  <span class="kw">-name</span> <span class="st">CLK_SPI</span>    [<span class="ob">get_ports</span> SPI_CLK]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">50.0</span>  <span class="kw">-name</span> <span class="st">CLK_LVDS</span>   [<span class="ob">get_ports</span> LVDS_CLK]
+
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> \
+    [<span class="ob">get_ports</span> {CLK_PIX SPI_CLK LVDS_CLK RST_N SCAN_EN}]
+
+<span class="cm"># 車用 AEC-Q100：多留 uncertainty margin</span>
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.35</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_clock_gating_check</span> <span class="kw">-setup</span> <span class="nm">0.25</span> <span class="kw">-hold</span> <span class="nm">0.10</span>
+<span class="fn">set_min_pulse_width</span> <span class="kw">-high</span> <span class="nm">3.0</span> [<span class="ob">all_clocks</span>]
+<span class="fn">set_min_pulse_width</span> <span class="kw">-low</span>  <span class="nm">3.0</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm"># 三個時鐘彼此非同步</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-asynchronous</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_PIXEL] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SPI] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_LVDS]
+
+<span class="cm">### MCMM Scenario 2：Functional Hold（FF Corner）###</span>
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">func_hold</span>
+<span class="fn">current_scenario</span> <span class="st">func_hold</span>
+<span class="fn">set_scenario_options</span> <span class="kw">-scenarios</span> <span class="st">func_hold</span> <span class="kw">-setup</span> false <span class="kw">-hold</span> true
+<span class="fn">set_operating_conditions</span> <span class="st">"ff_1p1v_m40c"</span>
+
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">9.524</span> <span class="kw">-name</span> <span class="st">CLK_PIXEL</span>  [<span class="ob">get_ports</span> CLK_PIX]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">25.0</span>  <span class="kw">-name</span> <span class="st">CLK_SPI</span>    [<span class="ob">get_ports</span> SPI_CLK]
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">50.0</span>  <span class="kw">-name</span> <span class="st">CLK_LVDS</span>   [<span class="ob">get_ports</span> LVDS_CLK]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span> <span class="nm">0.18</span> [<span class="ob">all_clocks</span>]
+
+<span class="cm">### 回到 func_setup scenario 繼續設定 ###</span>
+<span class="fn">current_scenario</span> <span class="st">func_setup</span>
+
+<span class="cm">### IO 約束（func_setup scenario）###</span>
+<span class="fn">set_input_delay</span> <span class="kw">-max</span> <span class="nm">2.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_PIXEL] \
+    [<span class="ob">remove_from_collection</span> [<span class="ob">all_inputs</span>] [<span class="ob">get_ports</span> {CLK_PIX SPI_CLK LVDS_CLK}]]
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">1.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_PIXEL] [<span class="ob">get_ports</span> DA*]
+
+<span class="cm"># ASIL-B：Frame Signature Error 輸出要嚴格</span>
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">0.8</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_PIXEL] \
+    [<span class="ob">get_ports</span> FRAME_ERR_N]
+
+<span class="cm">### Gamma LUT MCP（4-cycle 查表）###</span>
+<span class="fn">set_multicycle_path</span> <span class="nm">4</span> <span class="kw">-setup</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_gamma/lut_reg*] <span class="kw">-to</span> [<span class="ob">get_cells</span> u_gamma/out_reg*]
+<span class="fn">set_multicycle_path</span> <span class="nm">3</span> <span class="kw">-hold</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_gamma/lut_reg*] <span class="kw">-to</span> [<span class="ob">get_cells</span> u_gamma/out_reg*]
+
+<span class="cm">### False path ###</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> {RST_N SCAN_EN BIST_MODE TEST_MODE}]
+
+<span class="cm">### Case Analysis ###</span>
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> {SCAN_EN BIST_MODE TEST_MODE}]
+
+<span class="cm">### DRC（車用更嚴格）###</span>
+<span class="fn">set_max_fanout</span>      <span class="nm">16</span>   [<span class="ob">current_design</span>]
+<span class="fn">set_max_transition</span>  <span class="nm">0.25</span> [<span class="ob">current_design</span>]
+<span class="fn">set_max_transition</span>  <span class="nm">0.08</span> <span class="kw">-clock_path</span> [<span class="ob">current_design</span>]
+<span class="fn">set_max_capacitance</span> <span class="nm">0.08</span> [<span class="ob">current_design</span>]
+
+<span class="cm">### Cell 控制 ###</span>
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/LATCH*</span>]
+<span class="fn">set_dont_use</span> [<span class="ob">get_lib_cells</span> <span class="st">slow/*X1</span>]
+<span class="fn">set_dont_touch</span> [<span class="ob">get_cells</span> {u_sram* u_otp* u_pll}]
+<span class="fn">set_max_area</span> <span class="nm">0</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="pre_post" data-cat="example">
+ <div class="card">
+ <div class="card-top"><span class="cmd">Pre-APR vs Post-APR SDC 完整對照</span><span class="cbadge ba">REFERENCE</span></div>
+ <div class="cbody">
+ <table class="cmp">
+ <thead><tr><th>指令</th><th>Pre-APR（合成）</th><th>Post-APR（Sign-off）</th><th>原因</th></tr></thead>
+ <tbody>
+ <tr><td><span class="mono">clock latency</span></td><td>set_clock_latency 預估值</td><td>set_propagated_clock</td><td>Post 有真實時鐘樹 RC</td></tr>
+ <tr><td><span class="mono">ideal network</span></td><td>set_ideal_network -no_propagate</td><td>移除（propagated 覆蓋）</td><td>時鐘樹建好就用真實值</td></tr>
+ <tr><td><span class="mono">clock transition</span></td><td>set_clock_transition 預估</td><td>不需要（SPEF 有真實 slew）</td><td>SPEF 包含真實 slew</td></tr>
+ <tr><td><span class="mono">uncertainty setup</span></td><td>0.3~0.5ns（大）</td><td>0.05~0.15ns（小）</td><td>Post 只剩 jitter，skew 已知</td></tr>
+ <tr><td><span class="mono">uncertainty hold</span></td><td>0.15~0.25ns</td><td>0.03~0.08ns</td><td>同上</td></tr>
+ <tr><td><span class="mono">wire load model</span></td><td>set_wire_load_model</td><td>移除（讀入 SPEF）</td><td>Post 有真實繞線 RC</td></tr>
+ <tr><td><span class="mono">parasitics</span></td><td>不需要</td><td>read_parasitics spef</td><td>真實 RC 寄生</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="ex_dft" data-cat="example">
+ <div class="card">
+ <div class="card-top"><span class="cmd">DFT Scan Mode 完整 SDC</span><span class="cbadge ba">EXAMPLE</span></div>
+ <div class="cbody">
+ <div class="desc">掃描測試的 SDC 與功能 SDC 有根本差異：scan chain 路徑需要單獨的時鐘約束，
+ 功能路徑變成 false path，並且需要 set_case_analysis 切換模式。</div>
+ <pre class="code"><span class="cm">##################################################################</span>
+<span class="cm"># scan_shift.sdc — DFT Scan Shift Mode SDC</span>
+<span class="cm"># 掃描移位：SCAN_EN=1，功能路徑關閉，掃描鏈是 critical path</span>
+<span class="cm">##################################################################</span>
+
+<span class="cm">### 1. 掃描時鐘（比功能時鐘慢很多，通常 10~100MHz）</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">100.0</span> <span class="kw">-name</span> <span class="st">CLK_SCAN</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_ideal_network</span> <span class="kw">-no_propagate</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-setup</span> <span class="nm">0.50</span> [<span class="ob">get_clocks</span> CLK_SCAN]
+<span class="fn">set_clock_uncertainty</span> <span class="kw">-hold</span>  <span class="nm">0.25</span> [<span class="ob">get_clocks</span> CLK_SCAN]
+
+<span class="cm">### 2. 固定 SCAN_EN=1（告訴工具現在是 scan mode）</span>
+<span class="fn">set_case_analysis</span> <span class="nm">1</span> [<span class="ob">get_ports</span> SCAN_EN]
+
+<span class="cm">### 3. 功能路徑全部 false path（SCAN_EN=1 時功能路徑關閉）</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> {DATA_IN* ADDR* WE*}]
+<span class="fn">set_false_path</span> <span class="kw">-to</span>   [<span class="ob">get_ports</span> {DATA_OUT* STATUS*}]
+
+<span class="cm">### 4. Scan Chain IO</span>
+<span class="fn">set_input_delay</span>  <span class="kw">-max</span> <span class="nm">5.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SCAN] [<span class="ob">get_ports</span> SCAN_IN*]
+<span class="fn">set_output_delay</span> <span class="kw">-max</span> <span class="nm">5.0</span> <span class="kw">-clock</span> [<span class="ob">get_clocks</span> CLK_SCAN] [<span class="ob">get_ports</span> SCAN_OUT*]
+
+<span class="cm">### 5. Reset 不參與 scan timing</span>
+<span class="fn">set_false_path</span> <span class="kw">-from</span> [<span class="ob">get_ports</span> RST_N]
+
+<span class="cm">##################################################################</span>
+<span class="cm"># func_scan_combined.sdc — 功能+掃描 MCMM</span>
+<span class="cm"># 同一份設計用 Scenario 分開管理兩個模式</span>
+<span class="cm">##################################################################</span>
+
+<span class="cm"># Scenario 1：正常功能</span>
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">func</span>
+<span class="fn">current_scenario</span> <span class="st">func</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">10.0</span> <span class="kw">-name</span> <span class="st">CLK</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_case_analysis</span> <span class="nm">0</span> [<span class="ob">get_ports</span> SCAN_EN]
+<span class="fn">set_scenario_options</span> <span class="kw">-scenarios</span> <span class="st">func</span> <span class="kw">-setup</span> true <span class="kw">-hold</span> true
+
+<span class="cm"># Scenario 2：掃描移位</span>
+<span class="fn">create_scenario</span> <span class="kw">-name</span> <span class="st">scan_shift</span>
+<span class="fn">current_scenario</span> <span class="st">scan_shift</span>
+<span class="fn">create_clock</span> <span class="kw">-period</span> <span class="nm">100.0</span> <span class="kw">-name</span> <span class="st">CLK_SCAN</span> [<span class="ob">get_ports</span> CLK]
+<span class="fn">set_case_analysis</span> <span class="nm">1</span> [<span class="ob">get_ports</span> SCAN_EN]
+<span class="fn">set_scenario_options</span> <span class="kw">-scenarios</span> <span class="st">scan_shift</span> <span class="kw">-setup</span> true <span class="kw">-hold</span> true
+
+<span class="cm"># 兩個 scenario 的時鐘物理上互斥</span>
+<span class="fn">set_clock_groups</span> <span class="kw">-physically_exclusive</span> \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK] \
+    <span class="kw">-group</span> [<span class="ob">get_clocks</span> CLK_SCAN]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch11" data-cat="path">
+ <span class="ch-num">CH 11</span>
+ <div><h2>補充指令：進階調校</h2>
+ <p>不常用但關鍵時候必須會——set_disable_timing、group_path、set_input_transition</p></div>
+</div>
+
+<div class="sec" id="set_disable_timing" data-cat="path">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_disable_timing</span><span class="cbadge bd">PATH EXCEPTION</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 直接切斷某個 cell 的某條 timing arc（從哪個 input pin 到哪個 output pin 的時序弧）。
+ 比 set_false_path 更底層、更外科手術——針對 cell 內部的 arc，不是路徑。
+ </div>
+ <div class="prin">
+ <div class="prin-title">▸ 與 set_false_path 的根本差異</div>
+ <p>
+ <strong>set_false_path：</strong>對某條路徑（從 A 到 B），工具不分析這條路徑的 timing。<br>
+ 但 cell 的 timing arc 還存在，工具還是知道這個 arc。<br><br>
+ <strong>set_disable_timing：</strong>直接告訴工具「這個 cell 的這條 arc 根本不存在」。<br>
+ 用於 MUX cell 的某條輸入 arc 在特定 case analysis 下永遠不會有訊號傳播。<br><br>
+ <strong>最典型場景：Clock MUX 的非活動路徑</strong><br>
+ SEL=0 時，B 輸入的路徑永遠不會傳播 clock，直接 disable B→Y 這條 arc，
+ 工具不在這條 arc 上建立 clock tree，不分析，徹底乾淨。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># Clock MUX：SEL=0 時切斷 B 輸入的 arc</span>
+<span class="fn">set_disable_timing</span> [<span class="ob">get_cells</span> u_clkmux] <span class="kw">-from</span> <span class="st">B</span> <span class="kw">-to</span> <span class="st">Y</span>
+
+<span class="cm"># 常用於 set_case_analysis 配套：設定值 + 切斷 arc</span>
+<span class="fn">set_case_analysis</span>   <span class="nm">0</span>   [<span class="ob">get_pins</span> u_clkmux/S]
+<span class="fn">set_disable_timing</span>       [<span class="ob">get_cells</span> u_clkmux] <span class="kw">-from</span> <span class="st">B</span> <span class="kw">-to</span> <span class="st">Y</span>
+
+<span class="cm"># 切斷 Latch 的 D→Q arc（強制 Latch 當 buffer，只保留 G→Q）</span>
+<span class="fn">set_disable_timing</span> [<span class="ob">get_cells</span> u_latch] <span class="kw">-from</span> <span class="st">D</span> <span class="kw">-to</span> <span class="st">Q</span></pre>
+ <div class="note nwarn"><span class="ni">⚠️</span>
+ <span><strong>使用需謹慎：</strong>set_disable_timing 永久切斷 arc，即使換 scenario 也不恢復。
+ 必須搭配 set_case_analysis 確保那條 arc 真的在這個場景永遠不會用到。
+ 切錯 arc → 工具不分析真實路徑 → sign-off 假通過。</span>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="group_path" data-cat="env">
+ <div class="card">
+ <div class="card-top"><span class="cmd">group_path</span><span class="cbadge be">OPTIMIZATION</span><span class="importance">★★★ 優化策略調控</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 把路徑分組，讓工具在優化時對每組路徑獨立計算 slack 和設定優化力道。
+ 用於讓工具對重要路徑投入更多優化資源，而不是把所有路徑混在一起搶資源。
+ </div>
+ <div class="prin">
+ <div class="prin-title">▸ 底層原理：為什麼要分組</div>
+ <p>
+ 預設情況下，工具把所有路徑混在同一個「default」group 一起優化。
+ 如果 Input → Register 路徑有很多條 slack 很好的，
+ 但只有少數幾條 Register → Output 的 slack 很差，
+ 工具可能把大部分優化力道花在「容易改善」的好路徑上，
+ 忽略那幾條真正的關鍵路徑。<br><br>
+ group_path 讓你說：「Input→Reg 是一組，Reg→Reg 是一組，Reg→Output 是一組」，
+ 工具對每組獨立算 worst slack，每組都要改善，不讓好路徑掩蓋壞路徑。<br><br>
+ <strong>-weight</strong> 讓你告訴工具哪組更重要，優先投入優化資源。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># 標準四組分法</span>
+<span class="fn">group_path</span> <span class="kw">-name</span> <span class="st">input_reg</span>   <span class="kw">-from</span> [<span class="ob">all_inputs</span>]   <span class="kw">-to</span> [<span class="ob">all_registers</span>]
+<span class="fn">group_path</span> <span class="kw">-name</span> <span class="st">reg_reg</span>     <span class="kw">-from</span> [<span class="ob">all_registers</span>] <span class="kw">-to</span> [<span class="ob">all_registers</span>]
+<span class="fn">group_path</span> <span class="kw">-name</span> <span class="st">reg_output</span>  <span class="kw">-from</span> [<span class="ob">all_registers</span>] <span class="kw">-to</span> [<span class="ob">all_outputs</span>]
+<span class="fn">group_path</span> <span class="kw">-name</span> <span class="st">input_output</span> <span class="kw">-from</span> [<span class="ob">all_inputs</span>]   <span class="kw">-to</span> [<span class="ob">all_outputs</span>]
+
+<span class="cm"># 對 critical path 加大 weight（工具投入更多優化）</span>
+<span class="fn">group_path</span> <span class="kw">-name</span> <span class="st">critical_pipe</span> <span class="kw">-weight</span> <span class="nm">3</span> \
+    <span class="kw">-from</span> [<span class="ob">get_cells</span> u_pipe/stage1_reg*] \
+    <span class="kw">-to</span>   [<span class="ob">get_cells</span> u_pipe/stage2_reg*]
+
+<span class="cm"># report_timing 時可以指定 group</span>
+<span class="fn">report_timing</span> <span class="kw">-path_group</span> <span class="st">critical_pipe</span> <span class="kw">-max_paths</span> <span class="nm">20</span></pre>
+ </div>
+ </div>
+</div>
+
+<div class="sec" id="set_input_transition" data-cat="io">
+ <div class="card">
+ <div class="card-top"><span class="cmd">set_input_transition</span><span class="cbadge bc">I/O</span></div>
+ <div class="cbody">
+ <div class="desc">
+ 直接指定輸入 port 的訊號 slew（轉換時間）。
+ 比 set_driving_cell 更直接——不需要知道上游 cell 的 library，直接給一個 ns 值。
+ </div>
+ <div class="impact">
+ <div class="impact-title">▸ 與 set_driving_cell 的比較</div>
+ <p>
+ <strong>set_driving_cell：</strong>間接設定 slew。工具查指定 cell 的輸出 slew 特性 + 當前負載，
+ 計算出 input 的 slew。需要知道 library cell 名稱。結果更貼近真實。<br><br>
+ <strong>set_input_transition：</strong>直接給 slew 值（ns）。不需要 library 資訊。
+ 用於快速設定或上游 cell 未知的場合（如 IP 邊界）。<br><br>
+ 兩者不能同時用在同一個 port，後設的蓋掉前設的。
+ </p>
+ </div>
+ <div class="cl">▸ 範例</div>
+ <pre class="code"><span class="cm"># 直接指定輸入 slew</span>
+<span class="fn">set_input_transition</span> <span class="nm">0.2</span> [<span class="ob">all_inputs</span>]
+<span class="fn">set_input_transition</span> <span class="nm">0.1</span> [<span class="ob">get_ports</span> CLK]   <span class="cm"># 時鐘更嚴格</span>
+
+<span class="cm"># -rise / -fall：上升和下降沿不同 slew</span>
+<span class="fn">set_input_transition</span> <span class="kw">-rise</span> <span class="nm">0.15</span> [<span class="ob">get_ports</span> DATA*]
+<span class="fn">set_input_transition</span> <span class="kw">-fall</span> <span class="nm">0.25</span> [<span class="ob">get_ports</span> DATA*]</pre>
+ </div>
+ </div>
+</div>
+
+<div class="ch" id="ch12" data-cat="example">
+ <span class="ch-num">REF</span>
+ <div><h2>SDC 全指令速查表</h2>
+ <p>所有指令一覽——作用對象、影響方向、與哪條 STA 方程式有關</p></div>
+</div>
+
+<div class="sec" id="ref_table" data-cat="example">
+ <table class="cmp">
+ <thead><tr><th>指令</th><th>類別</th><th>作用對象</th><th>影響 Setup？</th><th>影響 Hold？</th><th>一句話說明</th></tr></thead>
+ <tbody>
+ <tr><td><span class="mono">create_clock</span></td><td>時鐘</td><td>port/pin</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td>定義主時鐘週期，所有 STA 的起點</td></tr>
+ <tr><td><span class="mono">create_generated_clock</span></td><td>時鐘</td><td>pin（內部）</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td>定義內部除/倍頻或 MUX 後的衍生時鐘</td></tr>
+ <tr><td><span class="mono">set_clock_uncertainty</span></td><td>時鐘</td><td>clock object</td><td><span class="yes">✓ DRT 減少</span></td><td><span class="yes">✓ HRT 增加</span></td><td>Jitter+Skew+OCV margin，從 Required Time 扣除</td></tr>
+ <tr><td><span class="mono">set_clock_latency</span></td><td>時鐘</td><td>clock object</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td>Pre-CTS 預估時鐘樹延遲（Post 用 propagated 取代）</td></tr>
+ <tr><td><span class="mono">set_clock_transition</span></td><td>時鐘</td><td>clock object</td><td><span class="yes">✓（間接）</span></td><td><span class="yes">✓（間接）</span></td><td>Pre-CTS 時鐘 slew，影響 FF setup/hold 查表值</td></tr>
+ <tr><td><span class="mono">set_propagated_clock</span></td><td>時鐘</td><td>clock object</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td>Post-CTS 用真實 SPEF RC 算 clock arrival（sign-off 必用）</td></tr>
+ <tr><td><span class="mono">set_ideal_network</span></td><td>Ideal</td><td>port/pin/net</td><td><span class="maybe">間接</span></td><td><span class="maybe">間接</span></td><td>Pre-CTS：宣告時鐘等為零 RC 理想導線</td></tr>
+ <tr><td><span class="mono">set_ideal_transition</span></td><td>Ideal</td><td>port/pin/net</td><td><span class="yes">✓（間接）</span></td><td><span class="yes">✓（間接）</span></td><td>為 ideal network 補充假設 slew</td></tr>
+ <tr><td><span class="mono">set_clock_gating_check</span></td><td>CG</td><td>cell/全域</td><td><span class="yes">✓ ICG EN</span></td><td><span class="yes">✓ ICG EN</span></td><td>ICG Enable 路徑的 setup/hold 約束</td></tr>
+ <tr><td><span class="mono">set_min_pulse_width</span></td><td>CG</td><td>clock/port</td><td><span class="no">—</span></td><td><span class="maybe">Pulse OK</span></td><td>防止 ICG 輸出產生寬度不足的 glitch pulse</td></tr>
+ <tr><td><span class="mono">set_clock_groups -async</span></td><td>Clock Groups</td><td>clock sets</td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>不同晶振 → 跨 group 全部不分析</td></tr>
+ <tr><td><span class="mono">set_clock_groups -excl</span></td><td>Clock Groups</td><td>clock sets</td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>MUX 互斥時鐘 → 跨 group 全部不分析</td></tr>
+ <tr><td><span class="mono">set_clock_groups -phys</span></td><td>Clock Groups</td><td>clock sets</td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>MCMM 不同 mode → 物理互斥</td></tr>
+ <tr><td><span class="mono">set_clock_groups -logi</span></td><td>Clock Groups</td><td>clock sets</td><td><span class="no">✗ 跳過</span></td><td><span class="yes">✓ 仍分析</span></td><td>邏輯互斥但 Hold 繼續分析（最特殊）</td></tr>
+ <tr><td><span class="mono">set_input_delay</span></td><td>I/O</td><td>input port</td><td><span class="yes">✓ -max</span></td><td><span class="yes">✓ -min</span></td><td>定義 port 訊號到達時間 → 影響 port→FF timing budget</td></tr>
+ <tr><td><span class="mono">set_output_delay</span></td><td>I/O</td><td>output port</td><td><span class="yes">✓ -max</span></td><td><span class="yes">✓ -min</span></td><td>定義 port 訊號需要多快穩定 → 影響 FF→port timing budget</td></tr>
+ <tr><td><span class="mono">set_driving_cell</span></td><td>I/O</td><td>input port</td><td><span class="yes">✓（間接）</span></td><td><span class="yes">✓（間接）</span></td><td>指定上游驅動 cell，讓工具計算真實 input slew</td></tr>
+ <tr><td><span class="mono">set_load</span></td><td>I/O</td><td>output port</td><td><span class="yes">✓（間接）</span></td><td><span class="maybe">間接</span></td><td>指定輸出電容，讓工具選合適 output driver</td></tr>
+ <tr><td><span class="mono">set_input_transition</span></td><td>I/O</td><td>input port</td><td><span class="yes">✓（間接）</span></td><td><span class="yes">✓（間接）</span></td><td>直接給 input slew 值，替代 set_driving_cell</td></tr>
+ <tr><td><span class="mono">set_false_path</span></td><td>例外</td><td>路徑</td><td><span class="no">✗ 跳過</span></td><td><span class="no">✗ 跳過</span></td><td>這條路徑完全不分析、不優化（CDC/Reset/Test）</td></tr>
+ <tr><td><span class="mono">set_multicycle_path -setup</span></td><td>例外</td><td>路徑</td><td><span class="yes">✓ DRT × N</span></td><td><span class="maybe">需配 -hold</span></td><td>允許 N cycle，Setup DRT 往後推 N 倍 period</td></tr>
+ <tr><td><span class="mono">set_multicycle_path -hold</span></td><td>例外</td><td>路徑</td><td><span class="no">—</span></td><td><span class="yes">✓ 補償</span></td><td>補償 MCP setup 造成的 hold capture edge 偏移（必配！）</td></tr>
+ <tr><td><span class="mono">set_max_delay</span></td><td>例外</td><td>路徑</td><td><span class="yes">✓</span></td><td><span class="no">—</span></td><td>直接指定路徑最大 delay（-datapath_only 用於 CDC data）</td></tr>
+ <tr><td><span class="mono">set_min_delay</span></td><td>例外</td><td>路徑</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td>直接指定路徑最小 delay（Hold 相關）</td></tr>
+ <tr><td><span class="mono">set_disable_timing</span></td><td>例外</td><td>cell arc</td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td>切斷 cell 內部的特定 timing arc（比 false_path 更底層）</td></tr>
+ <tr><td><span class="mono">set_operating_conditions</span></td><td>環境</td><td>library</td><td><span class="yes">✓ -max corner</span></td><td><span class="yes">✓ -min corner</span></td><td>指定 PVT Corner（SS → Setup；FF → Hold）</td></tr>
+ <tr><td><span class="mono">set_wire_load_model</span></td><td>環境</td><td>design</td><td><span class="yes">✓（間接）</span></td><td><span class="maybe">間接</span></td><td>Pre-APR 統計 RC 模型（Post 用 SPEF 取代）</td></tr>
+ <tr><td><span class="mono">set_max_fanout</span></td><td>DRC</td><td>design/port</td><td><span class="yes">✓（工具自動修）</span></td><td><span class="maybe">間接</span></td><td>fanout 上限，超過工具自動插 buffer tree</td></tr>
+ <tr><td><span class="mono">set_max_transition</span></td><td>DRC</td><td>design</td><td><span class="yes">✓（工具自動修）</span></td><td><span class="maybe">間接</span></td><td>slew 上限，超過工具換更大 cell</td></tr>
+ <tr><td><span class="mono">set_max_capacitance</span></td><td>DRC</td><td>design</td><td><span class="yes">✓（工具自動修）</span></td><td><span class="maybe">間接</span></td><td>電容上限，超過工具換更強 driver</td></tr>
+ <tr><td><span class="mono">set_case_analysis</span></td><td>Case</td><td>port/pin</td><td><span class="yes">✓（消除 dead path）</span></td><td><span class="yes">✓</span></td><td>固定訊號值，消除 dead path，MCMM/DFT 必備</td></tr>
+ <tr><td><span class="mono">set_max_area</span></td><td>Cell</td><td>design</td><td><span class="maybe">間接</span></td><td><span class="maybe">間接</span></td><td>面積上限，set 0 = 全力壓縮面積</td></tr>
+ <tr><td><span class="mono">set_dont_use</span></td><td>Cell</td><td>lib cell 類型</td><td><span class="maybe">間接</span></td><td><span class="maybe">間接</span></td><td>禁用某類 cell（LATCH/LVT/AOI），不影響已有 instance</td></tr>
+ <tr><td><span class="mono">set_dont_touch</span></td><td>Cell</td><td>cell/net/module</td><td><span class="no">—（保護）</span></td><td><span class="no">—（保護）</span></td><td>完全凍結 instance，IP 保護 / ECO 保護</td></tr>
+ <tr><td><span class="mono">set_size_only</span></td><td>Cell</td><td>cell instance</td><td><span class="maybe">允許 sizing</span></td><td><span class="yes">✓ Hold 修正</span></td><td>允許 sizing 但禁止 remap，ECO 後 Hold 修正用</td></tr>
+ <tr><td><span class="mono">group_path</span></td><td>Opt</td><td>路徑組</td><td><span class="yes">✓（優化力道）</span></td><td><span class="yes">✓</span></td><td>路徑分組，讓工具對每組獨立優化，避免 slack 被稀釋</td></tr>
+ </tbody>
+ </table>
+</div>
+
+<div style="margin-top:64px;padding-top:36px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:11px;font-family:var(--mono);line-height:2.2">
+ SDC 終極完整參考手冊 · Digital IC Design · 20 年實務整理<br>
+ create_clock · generate_clock · uncertainty · latency · ideal_network · propagated_clock<br>
+ clock_gating_check · min_pulse_width · clock_groups × 4 · input/output_delay<br>
+ false_path · multicycle_path · max_delay(-datapath_only) · operating_conditions<br>
+ case_analysis · dont_use · dont_touch · size_only · 完整 Pre/Post-APR 對照
+</div>
+
+</main>
+</div>
+
+<script>const links = document.querySelectorAll('a.nl');
+const secs = document.querySelectorAll('.sec[id], .ch[id]');
+const io = new IntersectionObserver(e => {
+ e.forEach(en => {
+ if(en.isIntersecting){
+ links.forEach(l=>l.classList.remove('on'));
+ const a = document.querySelector(`a.nl[href="#${en.target.id}"]`);
+ if(a) a.classList.add('on');
+ }
+ });
+},{rootMargin:'-15% 0px -75% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+
+<script>(function(){
+ const input = document.getElementById('searchInput');
+ const clearBtn = document.getElementById('searchClear');
+ const emptyMsg = document.getElementById('searchEmpty');
+ const filterBtns = document.querySelectorAll('.fb');
+ const allSecs = document.querySelectorAll('.sec');
+ const allChs = document.querySelectorAll('div.ch');
+ let currentCat = 'all';
+ let currentQuery = '';
+ const catMatch = {
+ all: () => true,
+ clock: c => c === 'clock',
+ io: c => c === 'io',
+ path: c => c === 'path',
+ env: c => c === 'env',
+ cell: c => c === 'cell',
+ example: c => c === 'example',
+ };
+ function getSearchableText(el) {
+ const parts = [];
+ const cmd = el.querySelector('.cmd');
+ if (cmd) parts.push(cmd.textContent);
+ const badge = el.querySelector('.cbadge');
+ if (badge) parts.push(badge.textContent);
+ const body = el.querySelector('.cbody');
+ if (body) parts.push(body.textContent);
+ const importance = el.querySelector('.importance');
+ if (importance) parts.push(importance.textContent);
+ return parts.join(' ').toLowerCase();
+ }
+ const cmdOriginals = new WeakMap();
+ allSecs.forEach(sec => {
+ const cmd = sec.querySelector('.cmd');
+ if (cmd) cmdOriginals.set(cmd, cmd.innerHTML);
+ const badge = sec.querySelector('.cbadge');
+ if (badge) cmdOriginals.set(badge, badge.innerHTML);
+ });
+ function highlight(el, query) {
+ if (!query) {
+ const cmd = el.querySelector('.cmd');
+ if (cmd && cmdOriginals.has(cmd)) cmd.innerHTML = cmdOriginals.get(cmd);
+ const badge = el.querySelector('.cbadge');
+ if (badge && cmdOriginals.has(badge)) badge.innerHTML = cmdOriginals.get(badge);
+ return;
+ }
+ const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+ const cmd = el.querySelector('.cmd');
+ if (cmd && cmdOriginals.has(cmd)) {
+ cmd.innerHTML = cmdOriginals.get(cmd).replace(re, '<mark class="hl">$1</mark>');
+ }
+ }
+ function applyFilters() {
+ const q = currentQuery.trim().toLowerCase();
+ const cat = currentCat;
+ let visibleCount = 0;
+ allSecs.forEach(sec => {
+ const secCat = sec.dataset.cat || 'other';
+ const catOk = catMatch[cat] ? catMatch[cat](secCat) : true;
+ const textOk = q ? getSearchableText(sec).includes(q) : true;
+ const show = catOk && textOk;
+ sec.classList.toggle('hidden', !show);
+ if (show) {
+ visibleCount++;
+ highlight(sec, q);
+ } else {
+ highlight(sec, '');
+ }
+ });
+ allChs.forEach(ch => {
+ const chCat = ch.dataset.cat || 'other';
+ const catOk = catMatch[cat] ? catMatch[cat](chCat) : true;
+ let el = ch.nextElementSibling;
+ let hasVisible = false;
+ while (el && !el.classList.contains('ch')) {
+ if (el.classList.contains('sec') && !el.classList.contains('hidden')) {
+ hasVisible = true;
+ break;
+ }
+ el = el.nextElementSibling;
+ }
+ ch.classList.toggle('hidden', !hasVisible && !catOk);
+ });
+ emptyMsg.classList.toggle('visible', visibleCount === 0);
+ }
+ input.addEventListener('input', function() {
+ currentQuery = this.value;
+ clearBtn.classList.toggle('visible', currentQuery.length > 0);
+ applyFilters();
+ });
+ clearBtn.addEventListener('click', function() {
+ input.value = '';
+ currentQuery = '';
+ this.classList.remove('visible');
+ input.focus();
+ applyFilters();
+ });
+ document.addEventListener('keydown', function(e) {
+ if (e.key === '/' && document.activeElement !== input) {
+ e.preventDefault();
+ input.focus();
+ input.select();
+ }
+ if (e.key === 'Escape' && document.activeElement === input) {
+ input.blur();
+ }
+ });
+ filterBtns.forEach(btn => {
+ btn.addEventListener('click', function() {
+ filterBtns.forEach(b => b.classList.remove('active'));
+ this.classList.add('active');
+ currentCat = this.dataset.cat;
+ applyFilters();
+ });
+ });
+ const navLinks = document.querySelectorAll('a.nl');
+ const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ const id = entry.target.id;
+ navLinks.forEach(l => {
+ l.classList.toggle('on', l.getAttribute('href') === '#' + id);
+ });
+ }
+ });
+ }, { rootMargin: '-20% 0px -70% 0px' });
+ document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+})();
+</script>
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const nav = document.querySelector('.nav');
+if(navToggle && nav){
+  navToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    nav.classList.toggle('open');
+    navToggle.textContent = nav.classList.contains('open') ? '✕' : '☰';
+  });
+  // Close nav when a link is clicked on mobile
+  nav.querySelectorAll('a.nl').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 800){
+        nav.classList.remove('open');
+        navToggle.textContent = '☰';
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>
